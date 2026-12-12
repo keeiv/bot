@@ -40,7 +40,6 @@ src/
   locales/              英文與中文訊息目錄、指令說明翻譯、說明頁內容
   utils/                儲存、背景工作、翻譯、語言判斷與共用工具
   control_panel/        Windows 終端機控制台、Nova、桌面捷徑
-services/               獨立外部整合（GitHub），不是 Cog 的 Service
 tests/                  自動化測試
 docs/                   說明文件
 ```
@@ -182,11 +181,12 @@ await interaction.followup.send(tx("management.saved"), ephemeral=True)
 
 ```bash
 python config/sizes/check_sizes.py
+python config/names/check_names.py
 python -m pytest -q
-python -m flake8 src services tests
-python -m black --check src services tests
-python -m isort --check-only src services tests
-python -m bandit -r src services -ll
+python -m flake8 src tests
+python -m black --check src tests
+python -m isort --check-only src tests
+python -m bandit -r src -ll
 ```
 
 CI 在 Ubuntu 上用 Python 3.11–3.13 執行，另外啟動 MySQL 8.4 跑整合測試。本機是 Windows 時要特別留意兩件事：

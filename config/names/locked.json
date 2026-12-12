@@ -1,0 +1,3483 @@
+{
+ "app_commands": [
+  {
+   "contexts": null,
+   "default_permissions": null,
+   "guild_only": false,
+   "installs": null,
+   "kind": "Command",
+   "name": "achievement_codex",
+   "options": []
+  },
+  {
+   "contexts": null,
+   "default_permissions": null,
+   "guild_only": false,
+   "installs": null,
+   "kind": "Command",
+   "name": "achievement_info",
+   "options": [
+    {
+     "autocomplete": false,
+     "channel_types": [],
+     "choices": [],
+     "max": null,
+     "min": null,
+     "name": "achievement",
+     "required": true,
+     "type": "string"
+    }
+   ]
+  },
+  {
+   "contexts": null,
+   "default_permissions": null,
+   "guild_only": false,
+   "installs": null,
+   "kind": "Command",
+   "name": "achievements",
+   "options": [
+    {
+     "autocomplete": false,
+     "channel_types": [],
+     "choices": [],
+     "max": null,
+     "min": null,
+     "name": "user",
+     "required": false,
+     "type": "user"
+    }
+   ]
+  },
+  {
+   "contexts": null,
+   "default_permissions": null,
+   "guild_only": false,
+   "installs": null,
+   "kind": "Command",
+   "name": "appeal",
+   "options": []
+  },
+  {
+   "contexts": null,
+   "default_permissions": null,
+   "guild_only": false,
+   "installs": null,
+   "kind": "Command",
+   "name": "appeal_status",
+   "options": []
+  },
+  {
+   "contexts": [
+    "dm_channel",
+    "guild",
+    "private_channel"
+   ],
+   "default_permissions": null,
+   "guild_only": false,
+   "installs": [
+    "guild",
+    "user"
+   ],
+   "kind": "Command",
+   "name": "compress",
+   "options": [
+    {
+     "autocomplete": false,
+     "channel_types": [],
+     "choices": [],
+     "max": null,
+     "min": null,
+     "name": "file",
+     "required": true,
+     "type": "attachment"
+    },
+    {
+     "autocomplete": false,
+     "channel_types": [],
+     "choices": [],
+     "max": 95,
+     "min": 40,
+     "name": "quality",
+     "required": false,
+     "type": "integer"
+    },
+    {
+     "autocomplete": false,
+     "channel_types": [],
+     "choices": [],
+     "max": 8192,
+     "min": 256,
+     "name": "max_edge",
+     "required": false,
+     "type": "integer"
+    },
+    {
+     "autocomplete": false,
+     "channel_types": [],
+     "choices": [],
+     "max": null,
+     "min": null,
+     "name": "file2",
+     "required": false,
+     "type": "attachment"
+    },
+    {
+     "autocomplete": false,
+     "channel_types": [],
+     "choices": [],
+     "max": null,
+     "min": null,
+     "name": "file3",
+     "required": false,
+     "type": "attachment"
+    },
+    {
+     "autocomplete": false,
+     "channel_types": [],
+     "choices": [],
+     "max": null,
+     "min": null,
+     "name": "file4",
+     "required": false,
+     "type": "attachment"
+    }
+   ]
+  },
+  {
+   "contexts": [
+    "dm_channel",
+    "guild",
+    "private_channel"
+   ],
+   "default_permissions": null,
+   "guild_only": false,
+   "installs": [
+    "guild",
+    "user"
+   ],
+   "kind": "Command",
+   "name": "convert",
+   "options": [
+    {
+     "autocomplete": false,
+     "channel_types": [],
+     "choices": [],
+     "max": null,
+     "min": null,
+     "name": "file",
+     "required": true,
+     "type": "attachment"
+    },
+    {
+     "autocomplete": false,
+     "channel_types": [],
+     "choices": [
+      [
+       "PNG",
+       "png"
+      ],
+      [
+       "JPG",
+       "jpg"
+      ],
+      [
+       "WEBP",
+       "webp"
+      ],
+      [
+       "PDF",
+       "pdf"
+      ],
+      [
+       "CSV",
+       "csv"
+      ],
+      [
+       "TSV",
+       "tsv"
+      ],
+      [
+       "JSON",
+       "json"
+      ]
+     ],
+     "max": null,
+     "min": null,
+     "name": "format",
+     "required": true,
+     "type": "string"
+    },
+    {
+     "autocomplete": false,
+     "channel_types": [],
+     "choices": [],
+     "max": null,
+     "min": null,
+     "name": "file2",
+     "required": false,
+     "type": "attachment"
+    },
+    {
+     "autocomplete": false,
+     "channel_types": [],
+     "choices": [],
+     "max": null,
+     "min": null,
+     "name": "file3",
+     "required": false,
+     "type": "attachment"
+    },
+    {
+     "autocomplete": false,
+     "channel_types": [],
+     "choices": [],
+     "max": null,
+     "min": null,
+     "name": "file4",
+     "required": false,
+     "type": "attachment"
+    }
+   ]
+  },
+  {
+   "contexts": null,
+   "default_permissions": null,
+   "guild_only": false,
+   "installs": null,
+   "kind": "Command",
+   "name": "deep-sea-oxygen",
+   "options": []
+  },
+  {
+   "contexts": null,
+   "default_permissions": null,
+   "guild_only": false,
+   "installs": null,
+   "kind": "Command",
+   "name": "dev-status",
+   "options": []
+  },
+  {
+   "contexts": [
+    "dm_channel",
+    "guild",
+    "private_channel"
+   ],
+   "default_permissions": null,
+   "guild_only": false,
+   "installs": [
+    "guild",
+    "user"
+   ],
+   "kind": "Command",
+   "name": "ir",
+   "options": []
+  },
+  {
+   "contexts": [
+    "dm_channel",
+    "guild",
+    "private_channel"
+   ],
+   "default_permissions": null,
+   "guild_only": false,
+   "installs": [
+    "guild",
+    "user"
+   ],
+   "kind": "Command",
+   "name": "language",
+   "options": [
+    {
+     "autocomplete": false,
+     "channel_types": [],
+     "choices": [
+      [
+       "English",
+       "en"
+      ],
+      [
+       "中文",
+       "zh"
+      ]
+     ],
+     "max": null,
+     "min": null,
+     "name": "language",
+     "required": false,
+     "type": "string"
+    }
+   ]
+  },
+  {
+   "contexts": null,
+   "default_permissions": 8,
+   "guild_only": false,
+   "installs": null,
+   "kind": "Command",
+   "name": "message_log_settings",
+   "options": [
+    {
+     "autocomplete": false,
+     "channel_types": [
+      "news",
+      "text"
+     ],
+     "choices": [],
+     "max": null,
+     "min": null,
+     "name": "channel",
+     "required": true,
+     "type": "channel"
+    }
+   ]
+  },
+  {
+   "contexts": null,
+   "default_permissions": null,
+   "guild_only": false,
+   "installs": null,
+   "kind": "Command",
+   "name": "russian-roulette",
+   "options": []
+  },
+  {
+   "contexts": null,
+   "default_permissions": null,
+   "guild_only": false,
+   "installs": null,
+   "kind": "Command",
+   "name": "server_info",
+   "options": []
+  },
+  {
+   "contexts": null,
+   "default_permissions": 8,
+   "guild_only": false,
+   "installs": null,
+   "kind": "Command",
+   "name": "settings",
+   "options": []
+  },
+  {
+   "contexts": [
+    "dm_channel",
+    "guild",
+    "private_channel"
+   ],
+   "default_permissions": null,
+   "guild_only": false,
+   "installs": [
+    "guild",
+    "user"
+   ],
+   "kind": "Command",
+   "name": "usage",
+   "options": []
+  },
+  {
+   "contexts": null,
+   "default_permissions": null,
+   "guild_only": false,
+   "installs": null,
+   "kind": "Command",
+   "name": "user_info",
+   "options": [
+    {
+     "autocomplete": false,
+     "channel_types": [],
+     "choices": [],
+     "max": null,
+     "min": null,
+     "name": "user",
+     "required": false,
+     "type": "user"
+    }
+   ]
+  },
+  {
+   "contexts": null,
+   "default_permissions": null,
+   "guild_only": false,
+   "installs": null,
+   "kind": "ContextMenu",
+   "menu": "message",
+   "name": "Report message"
+  },
+  {
+   "contexts": [
+    "dm_channel",
+    "guild",
+    "private_channel"
+   ],
+   "default_permissions": null,
+   "guild_only": false,
+   "installs": [
+    "guild",
+    "user"
+   ],
+   "kind": "ContextMenu",
+   "menu": "message",
+   "name": "Translate message"
+  },
+  {
+   "children": [
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "set_adult_role",
+     "options": [
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "role",
+       "required": true,
+       "type": "role"
+      }
+     ]
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "set_punishment_role",
+     "options": [
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "role",
+       "required": true,
+       "type": "role"
+      }
+     ]
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "status",
+     "options": []
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "toggle",
+     "options": []
+    }
+   ],
+   "contexts": null,
+   "default_permissions": 8,
+   "guild_only": true,
+   "installs": null,
+   "kind": "Group",
+   "name": "age_guard"
+  },
+  {
+   "children": [
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "chat",
+     "options": [
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": 1000,
+       "min": 1,
+       "name": "message",
+       "required": true,
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "choose",
+     "options": [
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [
+        [
+         "Sonnet (Claude)",
+         "claude"
+        ],
+        [
+         "Dawn (GPT)",
+         "gpt"
+        ]
+       ],
+       "max": null,
+       "min": null,
+       "name": "character",
+       "required": true,
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "forget",
+     "options": []
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "image",
+     "options": [
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": 1000,
+       "min": 1,
+       "name": "prompt",
+       "required": true,
+       "type": "string"
+      }
+     ]
+    }
+   ],
+   "contexts": null,
+   "default_permissions": null,
+   "guild_only": false,
+   "installs": null,
+   "kind": "Group",
+   "name": "ai"
+  },
+  {
+   "children": [
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "attachment",
+     "options": [
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "enabled",
+       "required": false,
+       "type": "boolean"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "limit",
+       "required": false,
+       "type": "integer"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "window",
+       "required": false,
+       "type": "integer"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "action",
+       "required": false,
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "domain",
+     "options": [
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "kind",
+       "required": true,
+       "type": "string"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "action",
+       "required": true,
+       "type": "string"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "domain",
+       "required": true,
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "duplicate",
+     "options": [
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "enabled",
+       "required": false,
+       "type": "boolean"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "count",
+       "required": false,
+       "type": "integer"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "window",
+       "required": false,
+       "type": "integer"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "action",
+       "required": false,
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "escalation",
+     "options": [
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "enabled",
+       "required": false,
+       "type": "boolean"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "strikes",
+       "required": false,
+       "type": "integer"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "window",
+       "required": false,
+       "type": "integer"
+      }
+     ]
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "flood",
+     "options": [
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "messages",
+       "required": false,
+       "type": "integer"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "window",
+       "required": false,
+       "type": "integer"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "action",
+       "required": false,
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "link",
+     "options": [
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "enabled",
+       "required": false,
+       "type": "boolean"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "limit",
+       "required": false,
+       "type": "integer"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "window",
+       "required": false,
+       "type": "integer"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "action",
+       "required": false,
+       "type": "string"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "invite_auto_delete",
+       "required": false,
+       "type": "boolean"
+      }
+     ]
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "lockdown_off",
+     "options": []
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "mention",
+     "options": [
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "enabled",
+       "required": false,
+       "type": "boolean"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "limit",
+       "required": false,
+       "type": "integer"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "action",
+       "required": false,
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "mute_duration",
+     "options": [
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "seconds",
+       "required": false,
+       "type": "integer"
+      }
+     ]
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "new_account",
+     "options": [
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "hours",
+       "required": false,
+       "type": "integer"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "action",
+       "required": false,
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "nuke",
+     "options": [
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "enabled",
+       "required": false,
+       "type": "boolean"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "limit",
+       "required": false,
+       "type": "integer"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "window",
+       "required": false,
+       "type": "integer"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "action",
+       "required": false,
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "nuke_restore",
+     "options": [
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "member",
+       "required": true,
+       "type": "user"
+      }
+     ]
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "nuke_trust",
+     "options": [
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "action",
+       "required": true,
+       "type": "string"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "user",
+       "required": true,
+       "type": "user"
+      }
+     ]
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "phishing",
+     "options": [
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "enabled",
+       "required": false,
+       "type": "boolean"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "action",
+       "required": false,
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "raid",
+     "options": [
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "enabled",
+       "required": false,
+       "type": "boolean"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "joins",
+       "required": false,
+       "type": "integer"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "window",
+       "required": false,
+       "type": "integer"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "action",
+       "required": false,
+       "type": "string"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "auto_lift_minutes",
+       "required": false,
+       "type": "integer"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "young_days",
+       "required": false,
+       "type": "integer"
+      }
+     ]
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "setup",
+     "options": [
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "enabled",
+       "required": false,
+       "type": "boolean"
+      }
+     ]
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "similar",
+     "options": [
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "enabled",
+       "required": false,
+       "type": "boolean"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "channels",
+       "required": false,
+       "type": "integer"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "users",
+       "required": false,
+       "type": "integer"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "window",
+       "required": false,
+       "type": "integer"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "action",
+       "required": false,
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "status",
+     "options": []
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "whitelist",
+     "options": [
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "action",
+       "required": true,
+       "type": "string"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "role",
+       "required": false,
+       "type": "role"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [
+        "news",
+        "text"
+       ],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "channel",
+       "required": false,
+       "type": "channel"
+      }
+     ]
+    }
+   ],
+   "contexts": null,
+   "default_permissions": 8,
+   "guild_only": false,
+   "installs": null,
+   "kind": "Group",
+   "name": "anti_spam"
+  },
+  {
+   "children": [
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "list",
+     "options": []
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "remove",
+     "options": [
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "rule_index",
+       "required": true,
+       "type": "integer"
+      }
+     ]
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "setup",
+     "options": [
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "role",
+       "required": true,
+       "type": "role"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "delay",
+       "required": false,
+       "type": "integer"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "min_members",
+       "required": false,
+       "type": "integer"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "require_verification",
+       "required": false,
+       "type": "boolean"
+      }
+     ]
+    }
+   ],
+   "contexts": null,
+   "default_permissions": null,
+   "guild_only": false,
+   "installs": null,
+   "kind": "Group",
+   "name": "auto_role"
+  },
+  {
+   "children": [
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "add",
+     "options": [
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "user",
+       "required": true,
+       "type": "user"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "reason",
+       "required": true,
+       "type": "string"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [
+        [
+         "Block commands",
+         "block"
+        ],
+        [
+         "Global ban",
+         "global_ban"
+        ]
+       ],
+       "max": null,
+       "min": null,
+       "name": "mode",
+       "required": false,
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "info",
+     "options": [
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "user",
+       "required": true,
+       "type": "user"
+      }
+     ]
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "list",
+     "options": []
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "remove",
+     "options": [
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "user",
+       "required": true,
+       "type": "user"
+      }
+     ]
+    }
+   ],
+   "contexts": null,
+   "default_permissions": null,
+   "guild_only": false,
+   "installs": null,
+   "kind": "Group",
+   "name": "blacklist"
+  },
+  {
+   "children": [
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "avatar",
+     "options": [
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "image",
+       "required": true,
+       "type": "attachment"
+      }
+     ]
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "banner",
+     "options": [
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "image",
+       "required": true,
+       "type": "attachment"
+      }
+     ]
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "name",
+     "options": [
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "name",
+       "required": false,
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "reset",
+     "options": [
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [
+        [
+         "Avatar",
+         "avatar"
+        ],
+        [
+         "Banner",
+         "banner"
+        ],
+        [
+         "Avatar and banner",
+         "both"
+        ]
+       ],
+       "max": null,
+       "min": null,
+       "name": "target",
+       "required": true,
+       "type": "string"
+      }
+     ]
+    }
+   ],
+   "contexts": null,
+   "default_permissions": 8,
+   "guild_only": false,
+   "installs": null,
+   "kind": "Group",
+   "name": "bot_appearance"
+  },
+  {
+   "children": [
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "get",
+     "options": [
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "emoji",
+       "required": true,
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "upload",
+     "options": [
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "name",
+       "required": true,
+       "type": "string"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "image",
+       "required": true,
+       "type": "attachment"
+      }
+     ]
+    }
+   ],
+   "contexts": null,
+   "default_permissions": null,
+   "guild_only": false,
+   "installs": null,
+   "kind": "Group",
+   "name": "emoji"
+  },
+  {
+   "children": [
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "bind",
+     "options": [
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "uid",
+       "required": true,
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "link",
+     "options": []
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "operator",
+     "options": [
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "name",
+       "required": true,
+       "type": "string"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "uid",
+       "required": false,
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "profile",
+     "options": [
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "uid",
+       "required": false,
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "roster",
+     "options": []
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "tutorial",
+     "options": []
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "unbind",
+     "options": []
+    }
+   ],
+   "contexts": null,
+   "default_permissions": null,
+   "guild_only": false,
+   "installs": null,
+   "kind": "Group",
+   "name": "endfield"
+  },
+  {
+   "children": [
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "end",
+     "options": [
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "giveaway_id",
+       "required": true,
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "list",
+     "options": []
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "reroll",
+     "options": [
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "giveaway_id",
+       "required": true,
+       "type": "string"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "winners",
+       "required": false,
+       "type": "integer"
+      }
+     ]
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "start",
+     "options": [
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "prize",
+       "required": true,
+       "type": "string"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "duration",
+       "required": true,
+       "type": "string"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "winners",
+       "required": false,
+       "type": "integer"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [
+        "news",
+        "text"
+       ],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "channel",
+       "required": false,
+       "type": "channel"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "description",
+       "required": false,
+       "type": "string"
+      }
+     ]
+    }
+   ],
+   "contexts": null,
+   "default_permissions": 8,
+   "guild_only": false,
+   "installs": null,
+   "kind": "Group",
+   "name": "giveaway"
+  },
+  {
+   "children": [
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "abyss",
+     "options": [
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [
+        [
+         "Genshin Impact",
+         "genshin"
+        ],
+        [
+         "Honkai: Star Rail",
+         "starrail"
+        ],
+        [
+         "Zenless Zone Zero",
+         "zzz"
+        ]
+       ],
+       "max": null,
+       "min": null,
+       "name": "game",
+       "required": true,
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "bind",
+     "options": [
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [
+        [
+         "Global (HoYoLAB)",
+         "global"
+        ],
+        [
+         "China (Miyoushe)",
+         "cn"
+        ]
+       ],
+       "max": null,
+       "min": null,
+       "name": "region",
+       "required": true,
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "checkin",
+     "options": []
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "notes",
+     "options": [
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [
+        [
+         "Genshin Impact",
+         "genshin"
+        ],
+        [
+         "Honkai: Star Rail",
+         "starrail"
+        ],
+        [
+         "Zenless Zone Zero",
+         "zzz"
+        ],
+        [
+         "Honkai Impact 3rd",
+         "honkai"
+        ]
+       ],
+       "max": null,
+       "min": null,
+       "name": "game",
+       "required": true,
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "redeem",
+     "options": [
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [
+        [
+         "Genshin Impact",
+         "genshin"
+        ],
+        [
+         "Honkai: Star Rail",
+         "starrail"
+        ],
+        [
+         "Zenless Zone Zero",
+         "zzz"
+        ],
+        [
+         "Honkai Impact 3rd",
+         "honkai"
+        ]
+       ],
+       "max": null,
+       "min": null,
+       "name": "game",
+       "required": true,
+       "type": "string"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "code",
+       "required": true,
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "stats",
+     "options": [
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [
+        [
+         "Genshin Impact",
+         "genshin"
+        ],
+        [
+         "Honkai: Star Rail",
+         "starrail"
+        ],
+        [
+         "Zenless Zone Zero",
+         "zzz"
+        ],
+        [
+         "Honkai Impact 3rd",
+         "honkai"
+        ]
+       ],
+       "max": null,
+       "min": null,
+       "name": "game",
+       "required": true,
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "status",
+     "options": []
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "toggle_autosignin",
+     "options": [
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "enable",
+       "required": true,
+       "type": "boolean"
+      }
+     ]
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "tutorial",
+     "options": []
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "unbind",
+     "options": []
+    }
+   ],
+   "contexts": [
+    "dm_channel",
+    "guild",
+    "private_channel"
+   ],
+   "default_permissions": null,
+   "guild_only": false,
+   "installs": [
+    "guild",
+    "user"
+   ],
+   "kind": "Group",
+   "name": "mhy"
+  },
+  {
+   "children": [
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "adopt",
+     "options": [
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [
+        [
+         "Fable",
+         "fable"
+        ],
+        [
+         "Ark",
+         "ark"
+        ],
+        [
+         "Nova",
+         "nova"
+        ]
+       ],
+       "max": null,
+       "min": null,
+       "name": "species",
+       "required": true,
+       "type": "string"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "name",
+       "required": false,
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "bag",
+     "options": []
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "boss",
+     "options": [
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [
+        [
+         "Breeze Meadow",
+         "breeze_meadow"
+        ],
+        [
+         "Mistveil Mine",
+         "mistveil_mine"
+        ],
+        [
+         "Frostvein Cavern",
+         "frostvein_cavern"
+        ],
+        [
+         "Corona Ruins",
+         "corona_ruins"
+        ],
+        [
+         "Streamsilver Abyss",
+         "streamsilver_abyss"
+        ]
+       ],
+       "max": null,
+       "min": null,
+       "name": "zone",
+       "required": true,
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "breakthrough",
+     "options": []
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "collect",
+     "options": []
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "daily",
+     "options": []
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "duel",
+     "options": [
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "member",
+       "required": true,
+       "type": "user"
+      }
+     ]
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "expedition",
+     "options": [
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [
+        [
+         "Breeze Meadow",
+         "breeze_meadow"
+        ],
+        [
+         "Mistveil Mine",
+         "mistveil_mine"
+        ],
+        [
+         "Frostvein Cavern",
+         "frostvein_cavern"
+        ],
+        [
+         "Corona Ruins",
+         "corona_ruins"
+        ],
+        [
+         "Streamsilver Abyss",
+         "streamsilver_abyss"
+        ]
+       ],
+       "max": null,
+       "min": null,
+       "name": "zone",
+       "required": true,
+       "type": "string"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [
+        [
+         "30 minutes",
+         "0.5"
+        ],
+        [
+         "2 hours",
+         "2"
+        ],
+        [
+         "8 hours",
+         "8"
+        ]
+       ],
+       "max": null,
+       "min": null,
+       "name": "duration",
+       "required": true,
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "guide",
+     "options": []
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "mutate",
+     "options": []
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "nature",
+     "options": [
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [
+        [
+         "Brave",
+         "brave"
+        ],
+        [
+         "Fierce",
+         "fierce"
+        ],
+        [
+         "Bold",
+         "bold"
+        ],
+        [
+         "Steady",
+         "steady"
+        ],
+        [
+         "Patient",
+         "patient"
+        ],
+        [
+         "Guarded",
+         "guarded"
+        ],
+        [
+         "Lively",
+         "lively"
+        ],
+        [
+         "Nimble",
+         "nimble"
+        ],
+        [
+         "Restless",
+         "restless"
+        ],
+        [
+         "Hardy",
+         "hardy"
+        ],
+        [
+         "Calm",
+         "calm"
+        ],
+        [
+         "Gentle",
+         "gentle"
+        ]
+       ],
+       "max": null,
+       "min": null,
+       "name": "target",
+       "required": false,
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "panel",
+     "options": []
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "rank",
+     "options": []
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "recall",
+     "options": []
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "rename",
+     "options": [
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "name",
+       "required": true,
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "shop",
+     "options": [
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [
+        [
+         "Stardust Sand",
+         "stardust_sand"
+        ],
+        [
+         "Aether Iron Ore",
+         "aether_iron"
+        ]
+       ],
+       "max": null,
+       "min": null,
+       "name": "item",
+       "required": true,
+       "type": "string"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": 99,
+       "min": 1,
+       "name": "amount",
+       "required": false,
+       "type": "integer"
+      }
+     ]
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "train",
+     "options": [
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [
+        [
+         "HP",
+         "hp"
+        ],
+        [
+         "Attack",
+         "atk"
+        ],
+        [
+         "Defence",
+         "def"
+        ],
+        [
+         "Speed",
+         "spd"
+        ]
+       ],
+       "max": null,
+       "min": null,
+       "name": "stat",
+       "required": true,
+       "type": "string"
+      }
+     ]
+    }
+   ],
+   "contexts": [
+    "dm_channel",
+    "guild",
+    "private_channel"
+   ],
+   "default_permissions": null,
+   "guild_only": false,
+   "installs": [
+    "guild",
+    "user"
+   ],
+   "kind": "Group",
+   "name": "pet"
+  },
+  {
+   "children": [
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "add",
+     "options": [
+      {
+       "autocomplete": false,
+       "channel_types": [
+        "news",
+        "text"
+       ],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "channel",
+       "required": true,
+       "type": "channel"
+      }
+     ]
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "remove",
+     "options": []
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "status",
+     "options": []
+    }
+   ],
+   "contexts": null,
+   "default_permissions": null,
+   "guild_only": false,
+   "installs": null,
+   "kind": "Group",
+   "name": "repo_track"
+  },
+  {
+   "children": [
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "disable",
+     "options": []
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "set",
+     "options": [
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "owner",
+       "required": true,
+       "type": "string"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "repo",
+       "required": true,
+       "type": "string"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [
+        "news",
+        "text"
+       ],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "channel",
+       "required": true,
+       "type": "channel"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "interval_minutes",
+       "required": false,
+       "type": "integer"
+      }
+     ]
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "status",
+     "options": []
+    }
+   ],
+   "contexts": null,
+   "default_permissions": null,
+   "guild_only": false,
+   "installs": null,
+   "kind": "Group",
+   "name": "repo_watch"
+  },
+  {
+   "children": [
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "set",
+     "options": [
+      {
+       "autocomplete": false,
+       "channel_types": [
+        "news",
+        "text"
+       ],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "channel",
+       "required": true,
+       "type": "channel"
+      }
+     ]
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "status",
+     "options": []
+    }
+   ],
+   "contexts": null,
+   "default_permissions": null,
+   "guild_only": false,
+   "installs": null,
+   "kind": "Group",
+   "name": "report_channel"
+  },
+  {
+   "children": [
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "assign",
+     "options": [
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "user",
+       "required": true,
+       "type": "user"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "role",
+       "required": true,
+       "type": "role"
+      }
+     ]
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "remove",
+     "options": [
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "user",
+       "required": true,
+       "type": "user"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "role",
+       "required": true,
+       "type": "role"
+      }
+     ]
+    }
+   ],
+   "contexts": null,
+   "default_permissions": null,
+   "guild_only": false,
+   "installs": null,
+   "kind": "Group",
+   "name": "role"
+  },
+  {
+   "children": [
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "disable",
+     "options": []
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "setup",
+     "options": [
+      {
+       "autocomplete": false,
+       "channel_types": [
+        "voice"
+       ],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "trigger",
+       "required": true,
+       "type": "channel"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [
+        "category"
+       ],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "category",
+       "required": false,
+       "type": "channel"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "name_template",
+       "required": false,
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "status",
+     "options": []
+    }
+   ],
+   "contexts": null,
+   "default_permissions": null,
+   "guild_only": false,
+   "installs": null,
+   "kind": "Group",
+   "name": "temp_voice"
+  },
+  {
+   "children": [
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "disable",
+     "options": []
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "preview",
+     "options": [
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "test_user",
+       "required": false,
+       "type": "string"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "test_server",
+       "required": false,
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "setup",
+     "options": [
+      {
+       "autocomplete": false,
+       "channel_types": [
+        "news",
+        "text"
+       ],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "channel",
+       "required": true,
+       "type": "channel"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "message",
+       "required": false,
+       "type": "string"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "embed_title",
+       "required": false,
+       "type": "string"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "embed_color",
+       "required": false,
+       "type": "string"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "auto_role",
+       "required": false,
+       "type": "role"
+      },
+      {
+       "autocomplete": false,
+       "channel_types": [],
+       "choices": [],
+       "max": null,
+       "min": null,
+       "name": "send_dm",
+       "required": false,
+       "type": "boolean"
+      }
+     ]
+    },
+    {
+     "contexts": null,
+     "default_permissions": null,
+     "guild_only": false,
+     "installs": null,
+     "kind": "Command",
+     "name": "templates",
+     "options": []
+    }
+   ],
+   "contexts": null,
+   "default_permissions": null,
+   "guild_only": false,
+   "installs": null,
+   "kind": "Group",
+   "name": "welcome"
+  },
+  {
+   "contexts": null,
+   "default_permissions": null,
+   "guild_only": false,
+   "installs": null,
+   "kind": "HybridAppCommand",
+   "name": "anti_spam_set",
+   "options": [
+    {
+     "autocomplete": false,
+     "channel_types": [],
+     "choices": [],
+     "max": null,
+     "min": null,
+     "name": "enabled",
+     "required": false,
+     "type": "boolean"
+    },
+    {
+     "autocomplete": false,
+     "channel_types": [],
+     "choices": [],
+     "max": null,
+     "min": null,
+     "name": "messages_per_window",
+     "required": false,
+     "type": "integer"
+    },
+    {
+     "autocomplete": false,
+     "channel_types": [],
+     "choices": [],
+     "max": null,
+     "min": null,
+     "name": "window_seconds",
+     "required": false,
+     "type": "integer"
+    },
+    {
+     "autocomplete": false,
+     "channel_types": [],
+     "choices": [],
+     "max": null,
+     "min": null,
+     "name": "action",
+     "required": false,
+     "type": "string"
+    }
+   ]
+  },
+  {
+   "contexts": null,
+   "default_permissions": null,
+   "guild_only": false,
+   "installs": null,
+   "kind": "HybridAppCommand",
+   "name": "anti_spam_status",
+   "options": []
+  },
+  {
+   "contexts": null,
+   "default_permissions": null,
+   "guild_only": false,
+   "installs": null,
+   "kind": "HybridAppCommand",
+   "name": "ban",
+   "options": [
+    {
+     "autocomplete": false,
+     "channel_types": [],
+     "choices": [],
+     "max": null,
+     "min": null,
+     "name": "user",
+     "required": true,
+     "type": "user"
+    },
+    {
+     "autocomplete": false,
+     "channel_types": [],
+     "choices": [],
+     "max": null,
+     "min": null,
+     "name": "reason",
+     "required": false,
+     "type": "string"
+    }
+   ]
+  },
+  {
+   "contexts": null,
+   "default_permissions": null,
+   "guild_only": false,
+   "installs": null,
+   "kind": "HybridAppCommand",
+   "name": "clear",
+   "options": [
+    {
+     "autocomplete": false,
+     "channel_types": [],
+     "choices": [],
+     "max": null,
+     "min": null,
+     "name": "amount",
+     "required": false,
+     "type": "integer"
+    }
+   ]
+  },
+  {
+   "contexts": [
+    "dm_channel",
+    "guild",
+    "private_channel"
+   ],
+   "default_permissions": null,
+   "guild_only": false,
+   "installs": [
+    "guild",
+    "user"
+   ],
+   "kind": "HybridAppCommand",
+   "name": "help",
+   "options": []
+  },
+  {
+   "contexts": null,
+   "default_permissions": null,
+   "guild_only": false,
+   "installs": null,
+   "kind": "HybridAppCommand",
+   "name": "kick",
+   "options": [
+    {
+     "autocomplete": false,
+     "channel_types": [],
+     "choices": [],
+     "max": null,
+     "min": null,
+     "name": "user",
+     "required": true,
+     "type": "user"
+    },
+    {
+     "autocomplete": false,
+     "channel_types": [],
+     "choices": [],
+     "max": null,
+     "min": null,
+     "name": "reason",
+     "required": false,
+     "type": "string"
+    }
+   ]
+  },
+  {
+   "contexts": null,
+   "default_permissions": null,
+   "guild_only": false,
+   "installs": null,
+   "kind": "HybridAppCommand",
+   "name": "mute",
+   "options": [
+    {
+     "autocomplete": false,
+     "channel_types": [],
+     "choices": [],
+     "max": null,
+     "min": null,
+     "name": "user",
+     "required": true,
+     "type": "user"
+    },
+    {
+     "autocomplete": false,
+     "channel_types": [],
+     "choices": [],
+     "max": null,
+     "min": null,
+     "name": "duration",
+     "required": false,
+     "type": "integer"
+    },
+    {
+     "autocomplete": false,
+     "channel_types": [],
+     "choices": [],
+     "max": null,
+     "min": null,
+     "name": "reason",
+     "required": false,
+     "type": "string"
+    }
+   ]
+  },
+  {
+   "contexts": null,
+   "default_permissions": null,
+   "guild_only": false,
+   "installs": null,
+   "kind": "HybridAppCommand",
+   "name": "warn",
+   "options": [
+    {
+     "autocomplete": false,
+     "channel_types": [],
+     "choices": [],
+     "max": null,
+     "min": null,
+     "name": "user",
+     "required": true,
+     "type": "user"
+    },
+    {
+     "autocomplete": false,
+     "channel_types": [],
+     "choices": [],
+     "max": null,
+     "min": null,
+     "name": "reason",
+     "required": false,
+     "type": "string"
+    }
+   ]
+  }
+ ],
+ "custom_ids": [
+  "appeal_accept",
+  "appeal_reject",
+  "blacklist_appeal",
+  "giveaway_enter",
+  "ticket_close",
+  "ticket_close_reason",
+  "ticket_open"
+ ],
+ "data_paths": [
+  "data/achievements.json",
+  "data/ai",
+  "data/ai_usage.json",
+  "data/backups/data-browser",
+  "data/blacklist.json",
+  "data/cache/endfield_store",
+  "data/config",
+  "data/config/bot.json",
+  "data/config/config.json",
+  "data/cross_dressing_data.json",
+  "data/github_watch.json",
+  "data/log_channels.json",
+  "data/logs",
+  "data/logs/messages",
+  "data/logs/messages/message_log.json",
+  "data/message_log.json",
+  "data/storage",
+  "data/storage/achievements.json",
+  "data/storage/age_guard.json",
+  "data/storage/ai_chat.json",
+  "data/storage/anti_nuke_strips.json",
+  "data/storage/anti_spam.json",
+  "data/storage/anti_spam_lockdowns.json",
+  "data/storage/anti_spam_settings.json",
+  "data/storage/appeals.json",
+  "data/storage/blacklist.json",
+  "data/storage/bot_database.db",
+  "data/storage/bot_status.json",
+  "data/storage/daily.json",
+  "data/storage/dashboard_history.sqlite3",
+  "data/storage/economy.json",
+  "data/storage/endfield_bindings.json",
+  "data/storage/genshin_accounts.json",
+  "data/storage/genshin_signin_log.json",
+  "data/storage/github_watch.json",
+  "data/storage/giveaways.json",
+  "data/storage/global_bans.json",
+  "data/storage/languages.json",
+  "data/storage/log_channels.json",
+  "data/storage/management.json",
+  "data/storage/message_log.sqlite3",
+  "data/storage/petition.json",
+  "data/storage/petition.png",
+  "data/storage/pets/",
+  "data/storage/pets/_index.json",
+  "data/storage/shop.json",
+  "data/storage/temp_voice.json",
+  "data/storage/tickets.json",
+  "data/storage/tool_quota.sqlite3",
+  "data/worker-packages"
+ ],
+ "environment": [
+  "AI_CHAT_CLAUDE_MODEL",
+  "AI_CHAT_GPT_MODEL",
+  "AI_CLI_HOME",
+  "BLACKLIST_API_KEY",
+  "BOT_AI_DAILY_TOKENS",
+  "BOT_API_ENABLED",
+  "BOT_API_HOST",
+  "BOT_API_PORT",
+  "BOT_API_SECRET",
+  "BOT_REGION",
+  "BOT_VERSION",
+  "CLAUDE_CLI",
+  "CODEX_CLI",
+  "DISCORD_TOKEN",
+  "FILE_TOOLS_WORKER_CONFIG",
+  "GENSHIN_ENCRYPTION_KEY",
+  "GITHUB_TOKEN",
+  "IMAGE_REVIEW_BACKEND",
+  "IMAGE_REVIEW_CLAUDE_MODEL",
+  "IMAGE_REVIEW_GPT_MODEL",
+  "IMAGE_REVIEW_WORKER_CONFIG",
+  "LOCALAPPDATA",
+  "MORI_BLACK_TOKEN",
+  "MORI_BLACK_URL",
+  "MYSQL_DATABASE",
+  "MYSQL_HOST",
+  "MYSQL_PASSWORD",
+  "MYSQL_PORT",
+  "MYSQL_USER",
+  "STORAGE_BACKEND",
+  "STORAGE_ROOT",
+  "TOOL_PUBLIC_URL",
+  "TOOL_WEB_ORIGIN"
+ ],
+ "persistent_ids": [
+  "bot_guide:language"
+ ],
+ "prefix_commands": [
+  {
+   "aliases": [],
+   "name": "anti_spam_set",
+   "options": [
+    "enabled",
+    "messages_per_window",
+    "window_seconds",
+    "action"
+   ]
+  },
+  {
+   "aliases": [],
+   "name": "anti_spam_status",
+   "options": []
+  },
+  {
+   "aliases": [],
+   "name": "ban",
+   "options": [
+    "user",
+    "reason"
+   ]
+  },
+  {
+   "aliases": [],
+   "name": "clear",
+   "options": [
+    "amount"
+   ]
+  },
+  {
+   "aliases": [],
+   "name": "convert",
+   "options": [
+    "format"
+   ]
+  },
+  {
+   "aliases": [],
+   "name": "dev-status",
+   "options": []
+  },
+  {
+   "aliases": [],
+   "name": "help",
+   "options": []
+  },
+  {
+   "aliases": [],
+   "name": "kick",
+   "options": [
+    "user",
+    "reason"
+   ]
+  },
+  {
+   "aliases": [],
+   "name": "mute",
+   "options": [
+    "user",
+    "duration",
+    "reason"
+   ]
+  },
+  {
+   "aliases": [],
+   "name": "warn",
+   "options": [
+    "user",
+    "reason"
+   ]
+  },
+  {
+   "aliases": [],
+   "name": "請求zas女裝",
+   "options": []
+  }
+ ],
+ "routes": [
+  "* /tools/download",
+  "* /tools/upload",
+  "GET /account",
+  "GET /guilds",
+  "GET /guilds/{guild_id}/resources",
+  "GET /guilds/{guild_id}/settings",
+  "GET /status",
+  "GET /status/history",
+  "GET /tools/{operation}",
+  "PATCH /guilds/{guild_id}/settings",
+  "POST /account",
+  "POST /guilds/{guild_id}/checks",
+  "POST /guilds/{guild_id}/panel",
+  "POST /tools/{operation}"
+ ],
+ "tables": [
+  "audit_logs",
+  "cache_entries",
+  "documents",
+  "message_edits",
+  "message_log",
+  "message_log_meta",
+  "metrics",
+  "migration_sources",
+  "migration_state",
+  "sample_health",
+  "samples",
+  "tool_actions",
+  "tool_coupons",
+  "tool_guard",
+  "tool_jobs",
+  "tool_tier_grants",
+  "tool_tier_overrides",
+  "tool_users"
+ ]
+}

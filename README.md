@@ -341,9 +341,8 @@ src/
   locales/              英文與中文的訊息目錄
   utils/                儲存、背景工作、翻譯與共用工具
   control_panel/        Windows 終端機控制台
-services/               獨立外部整合（GitHub 客戶端）
 tests/                  自動化測試（CI：Python 3.11–3.13 與 MySQL 8.4）
-config/                 CI 使用的檢查（檔案長度）
+config/                 CI 使用的檢查（檔案長度、名稱鎖定）
 docs/                   說明文件
 ```
 
