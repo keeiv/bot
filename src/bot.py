@@ -1,7 +1,6 @@
 import asyncio
 import logging
 import os
-import pkgutil
 import sys
 from typing import Any
 
@@ -10,6 +9,7 @@ from discord import app_commands
 from discord.ext import commands
 from dotenv import load_dotenv
 
+from src.cogs import extensions as cog_extensions
 from src.services.blacklist_manager import BlacklistManager
 from src.services.global_ban_service import ban_now
 from src.utils.command_sync import sync_global
@@ -156,23 +156,16 @@ class Bot(commands.Bot):
                 await close_optimizations()
 
     async def load_cogs(self) -> None:
-        base_package = "src.cogs"
-        cogs_path = os.path.join(os.path.dirname(__file__), "cogs")
         loaded = 0
         failures = []
-        for module_info in pkgutil.walk_packages(
-            path=[cogs_path],
-            prefix=f"{base_package}.",
-        ):
-            if module_info.ispkg:
-                continue
+        for name in cog_extensions():
             try:
-                await self.load_extension(module_info.name)
-                print(f"[Cog] 已載入: {module_info.name}")
+                await self.load_extension(name)
+                print(f"[Cog] 已載入: {name}")
                 loaded += 1
             except Exception as e:
-                print(f"[Cog] 載入失敗: {module_info.name} - {e}")
-                failures.append(module_info.name)
+                print(f"[Cog] 載入失敗: {name} - {e}")
+                failures.append(name)
         print(f"[Cog] 共載入 {loaded} 個模組")
         if failures:
             raise RuntimeError(f"Cog 載入失敗: {', '.join(failures)}")

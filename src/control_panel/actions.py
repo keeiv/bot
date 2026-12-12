@@ -22,9 +22,8 @@ from src.control_panel.state import Paths
 from src.control_panel.state import StatusReader
 
 _COG_CHECK = (
-    "import importlib, pkgutil, src.cogs; "
-    "modules = [i.name for i in pkgutil.walk_packages(src.cogs.__path__, "
-    "'src.cogs.') if not i.ispkg]; "
+    "import importlib, src.cogs; "
+    "modules = src.cogs.extensions(); "
     "[importlib.import_module(n) for n in modules]; "
     "print(f'[OK] Verified {len(modules)} Cog modules')"
 )

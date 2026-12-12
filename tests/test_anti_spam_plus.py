@@ -349,7 +349,7 @@ def cog():
 
 @pytest.fixture(autouse=True)
 def quick_reports(monkeypatch):
-    import src.cogs.features.anti_spam as cog_module
+    import src.cogs.features.anti_spam.raid as cog_module
 
     monkeypatch.setattr(cog_module, "JOIN_REPORT_DELAY", 0)
 

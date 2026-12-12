@@ -37,7 +37,6 @@ src/
   cogs/games/           小遊戲
   services/             業務規則、設定修改、保存與公開查詢介面；
                         也包含 NovaGrid 與兩種節點的程式
-  ui/                   Cog 共用的介面元件：View、Modal、Embed 的組裝
   locales/              英文與中文訊息目錄、指令說明翻譯、說明頁內容
   utils/                儲存、背景工作、翻譯、語言判斷與共用工具
   control_panel/        Windows 終端機控制台、Nova、桌面捷徑
@@ -49,7 +48,7 @@ docs/                   說明文件
 
 從專案根目錄執行 `python -m src.main`。入口檢查 Token、重複程序與儲存狀態後建立 Bot；`setup_hook()` 初始化共用工具與黑名單 HTTP Session，載入 Cog 並同步應用指令。
 
-`Bot.load_cogs()` 用 `pkgutil.walk_packages()` 掃描 `src/cogs`，逐一 `load_extension()`，不需要維護載入清單。**任何一個模組載入失敗都會中止啟動**，不會以不完整的狀態上線。所以 `src/cogs` 下的每個非套件 Python 模組都要有 `async def setup(bot)`（套件本身會被略過）；純工具放 `src/utils`，業務邏輯放 `src/services`。
+`Bot.load_cogs()` 載入 `src.cogs.extensions()` 列出的擴充（各區域裡的每個模組或套件），逐一 `load_extension()`，不需要維護載入清單。**任何一個模組載入失敗都會中止啟動**，不會以不完整的狀態上線。所以 `src/cogs` 下的每個非套件 Python 模組都要有 `async def setup(bot)`（套件本身會被略過）；純工具放 `src/utils`，業務邏輯放 `src/services`。
 
 ```python
 import discord
@@ -95,14 +94,13 @@ async def setup(bot: commands.Bot) -> None:
 | --- | --- |
 | Cog | 指令參數、Discord 權限、互動確認（`defer`）、Embed 與訊息 |
 | Service | 資料的新增、修改、刪除、保存與快取 |
-| UI（`src/ui`） | View、Modal 與 Embed 的組裝；不保存資料，也不決定規則 |
 
 一個 Cog 太大時，照責任拆開，而不是照行數切：
 
-- `src/cogs` 底下每個非套件模組都會被當成擴充載入，必須有 `setup(bot)`。拆出來的部分**不能**放在 `src/cogs`。
-- 規則、偵測、狀態與保存搬到 `src/services/<功能>/`（一個功能一個套件）；事件處理的本體寫成接收明確依賴的函式或類別，Cog 的監聽器只負責把事件轉交過去。
-- View、Modal 與 Embed 的組裝搬到 `src/ui/<功能>.py`。
-- 指令、監聽器與背景迴圈的宣告留在 Cog 類別上。Cog 的名稱、監聽的事件、迴圈與每個指令的檢查數由[名稱鎖定](../CONTRIBUTING.md#名稱鎖定)看著，拆分時少了任何一項，CI 會擋下。
+- `src/cogs` 分成三個區域（`core`、`features`、`games`）。區域裡的每個模組或套件就是一個擴充，必須有 `setup(bot)`。
+- 太大的 Cog 改成套件：`src/cogs/<區域>/<功能>/__init__.py` 放 Cog 類別與 `setup(bot)`，套件裡的其他模組是它的零件，不會被單獨載入。零件各自負責一件事（執行處分、處理加入事件、某一組指令），寫成不繼承 `commands.Cog` 的類別，由 Cog 類別一起繼承；它們共用 Cog 的狀態，透過 `self` 互相呼叫。指令群組（`app_commands.Group`）放在套件裡獨立的模組，讓各組指令匯入後往上加。
+- 規則、偵測、狀態與保存放在 `src/services/<功能>/`（一個功能一個套件），由套件的 `__init__` 公開對外的名稱。範例見 `src/cogs/features/anti_spam/` 與 `src/services/anti_spam/`。
+- Cog 的名稱、監聽的事件、迴圈與每個指令的檢查數由[名稱鎖定](../CONTRIBUTING.md#名稱鎖定)看著，拆分時少了任何一項，CI 會擋下。
 - 測試裡 `monkeypatch` 的對象要跟著程式一起搬到新模組；不留只為了舊路徑而存在的轉出口。
 
 - 公開查詢回傳獨立副本，修改查詢結果不會影響 Service；不要直接改 `.config`、快取或呼叫 `_load()`／`_save()`。

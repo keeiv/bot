@@ -77,10 +77,14 @@ def tracked_modules() -> set[str] | None:
         ).stdout
     except (OSError, subprocess.CalledProcessError):
         return None
-    return {
+    modules = {
         line[:-3].replace("/", ".")
         for line in listed.splitlines()
         if line.endswith(".py")
+    }
+    # A package is known by its own name, not by its __init__.
+    return modules | {
+        name[: -len(".__init__")] for name in modules if name.endswith(".__init__")
     }
 
 
