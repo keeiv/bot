@@ -16,6 +16,6 @@
   "src/services/genshin_service.py": 1036,
   "src/services/pet_service.py": 621,
   "src/services/tool_quota.py": 682,
-  "src/utils/anti_spam.py": 1530,
-  "src/utils/text_converter.py": 708
+  "src/services/anti_spam.py": 1530,
+  "src/services/text_converter.py": 708
 }

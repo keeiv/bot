@@ -2,9 +2,10 @@
 
 import asyncio
 
+from src.services.github_manager import get_github_manager
+
 from .database_manager import get_database_manager
 from .database_manager import init_database_manager
-from .github_manager import get_github_manager
 
 
 async def initialize_optimizations() -> None:

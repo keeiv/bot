@@ -18,12 +18,12 @@ from src.cogs.features.temp_voice import TempVoice
 from src.cogs.features.ticket import Ticket
 from src.services import message_log_store
 from src.services.blacklist_service import BlacklistService
+from src.services.message_cache import MessageCache
 from src.services.message_log_service import MessageLogService
 from src.utils.document_store import initialize_schema
 from src.utils.document_store import read_document
 from src.utils.document_store import StorageError
 from src.utils.document_store import write_document
-from src.utils.message_cache import MessageCache
 from src.utils.mysql_compat import MySQLConnection
 from src.utils.time_utils import TZ_OFFSET
 

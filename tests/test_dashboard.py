@@ -11,6 +11,7 @@ import pytest
 
 from src.cogs.core.dashboard_api import DashboardAPI
 from src.services.age_guard_service import AgeGuardService
+from src.services.anti_spam import AntiSpamManager
 from src.services.audit_log_service import AuditLogService
 from src.services.dashboard_service import DashboardService
 from src.services.dashboard_service import MAPPINGS
@@ -19,7 +20,6 @@ from src.services.github_watch_service import GithubWatchService
 from src.services.management_service import ManagementService
 from src.services.temp_voice_service import TempVoiceService
 from src.services.ticket_service import TicketService
-from src.utils.anti_spam import AntiSpamManager
 
 GUILD = 123456789012345678
 CHANNEL = 223456789012345678

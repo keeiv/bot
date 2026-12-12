@@ -10,7 +10,7 @@ from types import SimpleNamespace
 import discord
 import pytest
 
-from src.utils.blacklist_manager import BlacklistManager
+from src.services.blacklist_manager import BlacklistManager
 
 USER = 123456789012345678
 OTHER = 223456789012345678
@@ -97,7 +97,7 @@ BANNED = [
 
 @pytest.fixture(autouse=True)
 def inline_storage(monkeypatch):
-    from src.utils import blacklist_manager as module
+    from src.services import blacklist_manager as module
 
     async def run_now(function, *args, **kwargs):
         return function(*args, **kwargs)

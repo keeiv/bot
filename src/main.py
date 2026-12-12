@@ -7,7 +7,7 @@ from dotenv import load_dotenv
 import psutil  # type: ignore[import-untyped]  # upstream package has no typing metadata
 
 from .bot import Bot
-from .utils.config_manager import ensure_data_dir
+from .services.config_manager import ensure_data_dir
 from .utils.mysql_runtime import prepare_storage
 from .utils.runtime_logging import runtime_logging
 

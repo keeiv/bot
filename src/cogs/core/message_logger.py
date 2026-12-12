@@ -8,8 +8,8 @@ from discord.ext import commands
 from discord.ext import tasks
 
 from src.cogs.features.achievements import Achievements
+from src.services.config_manager import ensure_data_dir
 from src.services.message_log_service import MessageLogService
-from src.utils.config_manager import ensure_data_dir
 from src.utils.i18n import text as tx
 from src.utils.lang_context import localized
 from src.utils.storage_worker import run_storage
