@@ -344,9 +344,8 @@ src/
   locales/              English and Chinese message catalogs
   utils/                Storage, background jobs, translation and shared helpers
   control_panel/        Windows terminal console
-services/               Standalone external integrations (GitHub client)
 tests/                  Automated tests (CI: Python 3.11–3.13 and MySQL 8.4)
-config/                 Checks run by CI (file sizes)
+config/                 Checks run by CI (file sizes, locked names)
 docs/                   Documentation
 ```
 

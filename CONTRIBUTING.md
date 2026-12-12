@@ -134,24 +134,29 @@ python -m pytest tests/test_mysql_storage.py tests/test_storage_reliability.py t
 先排序匯入，再格式化：
 
 ```bash
-python -m isort src services tests
-python -m black src services tests
+python -m isort src tests
+python -m black src tests
 ```
 
 提交前執行與 CI 一致的檢查：
 
 ```bash
 python config/sizes/check_sizes.py
+python config/names/check_names.py
 python -m pytest -q
-python -m flake8 src services tests
-python -m black --check src services tests
-python -m isort --check-only src services tests
-python -m bandit -r src services -ll
+python -m flake8 src tests
+python -m black --check src tests
+python -m isort --check-only src tests
+python -m bandit -r src -ll
 ```
 
 ### 檔案長度
 
-`src` 與 `services` 底下的 Python 檔以 600 行為上限。這項檢查加入時已經超過的檔案列在 `config/sizes/oversized.json`，各自記著當時的行數：可以變短，不能變長；拆到 600 行以內就從清單移除。新檔案不能加入清單，超過就拆成各自只做一件事的模組。檔案變短後執行 `python config/sizes/check_sizes.py --update`，把清單一起提交。
+`src` 底下的 Python 檔以 600 行為上限。這項檢查加入時已經超過的檔案列在 `config/sizes/oversized.json`，各自記著當時的行數：可以變短，不能變長；拆到 600 行以內就從清單移除。新檔案不能加入清單，超過就拆成各自只做一件事的模組。檔案變短後執行 `python config/sizes/check_sizes.py --update`，把清單一起提交。
+
+### 名稱鎖定
+
+伺服器、已保存的資料與網站靠名字認得機器人：指令與選項的名稱、按鈕與表單的 `custom_id`、儀表板 API 的路由、文件鍵與資料表名稱、環境變數名稱。這些都記在 `config/names/locked.json`，CI 會載入全部 Cog 逐一比對：鎖定的名稱不能消失或改變，新增的也要加入清單。確實要新增或改名時，執行 `python config/names/check_names.py --update`，把 `locked.json` 一起提交，差異會清楚列出改了哪些名稱。說明文字與訊息內容不在鎖定範圍。
 
 ### 關於測試
 

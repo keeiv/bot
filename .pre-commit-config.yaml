@@ -7,23 +7,23 @@ repos:
         entry: python -m black
         language: system
         types: [python]
-        files: ^(src|services|tests)/
+        files: ^(src|tests)/
       - id: isort
         name: isort
         entry: python -m isort
         language: system
         types: [python]
-        files: ^(src|services|tests)/
+        files: ^(src|tests)/
       - id: flake8
         name: flake8
         entry: python -m flake8
         language: system
         types: [python]
-        files: ^(src|services|tests)/
+        files: ^(src|tests)/
       - id: mypy
         name: mypy
-        entry: python -m mypy src services
+        entry: python -m mypy src
         language: system
         pass_filenames: false
-        files: ^(src|services)/.*\.py$
+        files: ^src/.*\.py$
 fail_fast: false

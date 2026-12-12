@@ -33,13 +33,15 @@ jobs:
         run: python config/sizes/check_sizes.py
       - name: Install dependencies
         run: pip install -r requirements.txt -r requirements-dev.txt
+      - name: Names
+        run: python config/names/check_names.py
       - name: Style
         run: |
-          python -m flake8 src services tests
-          python -m black --check src services tests
-          python -m isort --check-only src services tests
+          python -m flake8 src tests
+          python -m black --check src tests
+          python -m isort --check-only src tests
       - name: Security
-        run: python -m bandit -r src services -ll
+        run: python -m bandit -r src -ll
 
   test:
     name: Test Python ${{ matrix.python-version }}

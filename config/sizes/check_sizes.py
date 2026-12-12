@@ -2,7 +2,7 @@
 
 Run by CI on every pull request.
 
-- A Python file under src/ or services/ may run to LIMIT lines.
+- A Python file under src/ may run to LIMIT lines.
 - The files that were already longer when this check came in are listed in
   config/sizes/oversized.json with the length they had. Each may shrink, never
   grow. Split one below LIMIT and it leaves the list.
@@ -23,7 +23,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 LIST = ROOT / "config" / "sizes" / "oversized.json"
-FOLDERS = ("src", "services")
+FOLDERS = ("src",)
 LIMIT = 600
 
 

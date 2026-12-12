@@ -1,4 +1,3 @@
-import importlib
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
 
@@ -14,10 +13,6 @@ def test_cleanup_nonempty_logs():
     with service.store.transaction(write=True) as db:
         db.execute("UPDATE message_log SET created_at='2000-01-01T00:00:00+08:00'")
     assert service.cleanup_old_logs() == 1
-
-
-def test_unused_type_module_imports():
-    importlib.import_module("src.bot_types.bot_types")
 
 
 async def test_giveaway_restart_keeps_both_views():

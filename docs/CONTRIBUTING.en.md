@@ -137,24 +137,29 @@ The test account must not have any privileges on the production database, and in
 Sort imports first, then format:
 
 ```bash
-python -m isort src services tests
-python -m black src services tests
+python -m isort src tests
+python -m black src tests
 ```
 
 Before committing, run the same checks as CI:
 
 ```bash
 python config/sizes/check_sizes.py
+python config/names/check_names.py
 python -m pytest -q
-python -m flake8 src services tests
-python -m black --check src services tests
-python -m isort --check-only src services tests
-python -m bandit -r src services -ll
+python -m flake8 src tests
+python -m black --check src tests
+python -m isort --check-only src tests
+python -m bandit -r src -ll
 ```
 
 ### File sizes
 
-A Python file under `src` or `services` may run to 600 lines. The files that were already longer when this check came in are listed in `config/sizes/oversized.json` with the length they had: each may shrink, never grow, and leaves the list once it is within 600 lines. No new file joins the list; one that grows past the limit is split into modules that each do one thing. After shortening a listed file, run `python config/sizes/check_sizes.py --update` and commit the list with it.
+A Python file under `src` may run to 600 lines. The files that were already longer when this check came in are listed in `config/sizes/oversized.json` with the length they had: each may shrink, never grow, and leaves the list once it is within 600 lines. No new file joins the list; one that grows past the limit is split into modules that each do one thing. After shortening a listed file, run `python config/sizes/check_sizes.py --update` and commit the list with it.
+
+### Locked names
+
+Servers, saved data and the website know the bot by names: command and option names, the `custom_id` of buttons and forms, the dashboard API's routes, document keys and table names, and the names of environment variables. They are recorded in `config/names/locked.json`, and CI loads every cog and compares: a locked name may not disappear or change, and a new one must be added. When an addition or a rename is truly meant, run `python config/names/check_names.py --update` and commit `locked.json` with it; the diff shows exactly which names changed. Descriptions and message text are not locked.
 
 ### About tests
 
