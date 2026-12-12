@@ -12,10 +12,8 @@ from src.services import genshin_service
 
 @pytest.fixture
 def key_files(tmp_path, monkeypatch):
-    # Redirect the module-derived .env path too, never touch the real secrets file.
-    monkeypatch.setattr(
-        genshin_service, "__file__", str(tmp_path / "src/services/genshin_service.py")
-    )
+    # Redirect the .env path too, never touch the real secrets file.
+    monkeypatch.setattr(genshin_service, "ENV_FILE", tmp_path / ".env")
     accounts = tmp_path / "accounts.json"
     monkeypatch.setattr(genshin_service, "_DATA_FILE", str(accounts))
     monkeypatch.delenv("GENSHIN_ENCRYPTION_KEY", raising=False)

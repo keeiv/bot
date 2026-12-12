@@ -1,6 +1,6 @@
 """The companion game as members meet it: copy, art, the card and the commands."""
 
-import inspect
+from pathlib import Path
 import random
 import re
 from types import SimpleNamespace
@@ -61,7 +61,11 @@ def test_every_name_and_refusal_has_copy_in_both_languages():
     keys += [f"pet.nature.{name}" for name in rules.NATURES]
     keys += [f"pet.stat.{name}" for name in rules.STATS]
     keys += [f"pet.need.{name}" for name in ("satiety", "mood", "energy")]
-    codes = set(re.findall(r'PetError\(\s*"(\w+)"', inspect.getsource(pet_service)))
+    source = "".join(
+        path.read_text(encoding="utf-8")
+        for path in Path(pet_service.__file__).parent.glob("*.py")
+    )
+    codes = set(re.findall(r'PetError\(\s*"(\w+)"', source))
     assert len(codes) > 25
     keys += [f"pet.error.{name}" for name in codes | {"storage"}]
     assert [key for key in keys if key not in MESSAGES] == []

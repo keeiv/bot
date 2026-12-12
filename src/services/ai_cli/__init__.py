@@ -27,335 +27,36 @@ chats or the review policy. The bot's Codex therefore has its own sign-in
 
 import asyncio
 import base64
-from dataclasses import dataclass
-from dataclasses import field
-from datetime import date
 import json
-import os
 from pathlib import Path
 import re
 import shutil
 import tempfile
 import time
-from typing import Any, Awaitable, Callable, Optional, Sequence
+from typing import Any, Optional, Sequence
 
-CLAUDE, GPT = "claude", "gpt"
-PROVIDERS = (CLAUDE, GPT)
-MAX_RUNNING = 2  # model processes at the same time, for chat and review together
-DOWN_SECONDS = 60  # after a failure, that model is not asked for this long
-QUEUE_SECONDS = 45  # how long a request may wait for a free model process
-MAX_DRAWINGS = 4  # images kept from one drawing request
-MAX_DRAWING_BYTES = 20 * 1024 * 1024
-USAGE_FILE = "data/ai_usage.json"
-HOME = Path(os.getenv("AI_CLI_HOME", "data/ai"))
-
-# Codex features that would let a model act on this machine or reach out of it.
-CODEX_DISABLED = (
-    "shell_tool",
-    "unified_exec",
-    "code_mode_host",
-    "shell_snapshot",
-    "apps",
-    "plugins",
-    "remote_plugin",
-    "memories",
-    "multi_agent",
-    "image_generation",
-    "view_image",
-    "browser_use",
-    "browser_use_external",
-    "in_app_browser",
-    "computer_use",
-    "hooks",
-    "skill_search",
-    "tool_suggest",
-    "sleep_tool",
-    "goals",
-)
-
-# Environment the tools keep: everything except the bot's own secrets.
-# The only environment a model process gets: what Windows and the two tools need
-# to start, find their sign-in and reach the network. Nothing of the bot's own.
-_PASS = {
-    name.upper()
-    for name in (
-        "PATH",
-        "PATHEXT",
-        "SYSTEMROOT",
-        "SYSTEMDRIVE",
-        "WINDIR",
-        "COMSPEC",
-        "OS",
-        "PROCESSOR_ARCHITECTURE",
-        "NUMBER_OF_PROCESSORS",
-        "USERNAME",
-        "USERDOMAIN",
-        "COMPUTERNAME",
-        "USERPROFILE",
-        "HOMEDRIVE",
-        "HOMEPATH",
-        "HOME",
-        "APPDATA",
-        "LOCALAPPDATA",
-        "PROGRAMDATA",
-        "PROGRAMFILES",
-        "PROGRAMFILES(X86)",
-        "PROGRAMW6432",
-        "TEMP",
-        "TMP",
-        "LANG",
-        "LC_ALL",
-        "HTTP_PROXY",
-        "HTTPS_PROXY",
-        "NO_PROXY",
-        "SSL_CERT_FILE",
-        "NODE_EXTRA_CA_CERTS",
-        # sign-in and configuration of the two tools
-        "CLAUDE_CODE_OAUTH_TOKEN",
-        "CLAUDE_CONFIG_DIR",
-        "ANTHROPIC_API_KEY",
-        "CODEX_HOME",
-        "OPENAI_API_KEY",
-    )
-}
-
-Runner = Callable[[Sequence[str], bytes, str, float], Awaitable[tuple[int, bytes]]]
-
-
-@dataclass(frozen=True)
-class Answer:
-    text: str
-    model: str  # the model that answered, as the tool reports it
-    web_searches: int = 0
-    drawings: list[bytes] = field(default_factory=list)
-
-
-class AiCliError(Exception):
-    """The model did not answer: missing, signed out, out of quota, or timed out."""
-
-
-def find_claude(
-    environ: Optional[dict[str, str]] = None, which: Callable[..., Any] = shutil.which
-) -> Optional[str]:
-    """``CLAUDE_CLI``, else the desktop app's Claude Code, else ``claude`` on PATH."""
-    environ = dict(os.environ) if environ is None else environ
-    if environ.get("CLAUDE_CLI"):
-        return environ["CLAUDE_CLI"] if Path(environ["CLAUDE_CLI"]).is_file() else None
-    base = environ.get("LOCALAPPDATA")
-    if base:
-        # The app updates Claude Code into a new versioned folder; take the newest.
-        found = sorted(
-            Path(base).glob("Claude-Data/*/claude-code/*/*/claude.exe"),
-            key=lambda path: path.stat().st_mtime,
-            reverse=True,
-        )
-        if found:
-            return str(found[0])
-    return which("claude")
-
-
-def find_codex(
-    environ: Optional[dict[str, str]] = None, which: Callable[..., Any] = shutil.which
-) -> Optional[str]:
-    """``CODEX_CLI``, else ``codex`` on PATH (its native ``codex.exe`` when npm-installed)."""
-    environ = dict(os.environ) if environ is None else environ
-    if environ.get("CODEX_CLI"):
-        return environ["CODEX_CLI"] if Path(environ["CODEX_CLI"]).is_file() else None
-    found = which("codex")
-    if not found:
-        return None
-    # npm installs a .cmd wrapper; the real program sits in the package folder.
-    native = sorted(
-        Path(found).parent.glob(
-            "node_modules/@openai/codex/node_modules/@openai/codex-win32-*/vendor/*/bin/codex.exe"
-        )
-    )
-    return str(native[0]) if native else found
-
-
-def child_environment(environ: Optional[dict[str, str]] = None) -> dict[str, str]:
-    """The environment for a model process: an allowlist, so no bot secret can leak."""
-    environ = dict(os.environ) if environ is None else environ
-    return {key: value for key, value in environ.items() if key.upper() in _PASS}
-
-
-# Each tool's own sign-in; the other tool never receives it.
-_CREDENTIALS = {
-    "claude": {"CLAUDE_CODE_OAUTH_TOKEN", "CLAUDE_CONFIG_DIR", "ANTHROPIC_API_KEY"},
-    "gpt": {"CODEX_HOME", "OPENAI_API_KEY"},
-}
-
-
-def isolated_environment(
-    environ: Optional[dict[str, str]] = None,
-    home: Optional[Path] = None,
-    provider: Optional[str] = None,
-) -> dict[str, str]:
-    """The allowlisted environment, pointed at the bot's own homes for both tools.
-
-    With ``provider`` the other tool's credentials are left out as well.
-    """
-    home = (home or HOME).resolve()
-    env = child_environment(environ)
-    if provider is not None:
-        foreign = set().union(
-            *(keys for name, keys in _CREDENTIALS.items() if name != provider)
-        )
-        for key in [k for k in env if k.upper() in foreign]:
-            del env[key]
-    for key in [k for k in env if k.upper() in ("CODEX_HOME", "CLAUDE_CONFIG_DIR")]:
-        del env[key]
-    for name, key, owner in (
-        ("codex", "CODEX_HOME", "gpt"),
-        ("claude", "CLAUDE_CONFIG_DIR", "claude"),
-    ):
-        if provider in (None, owner):
-            folder = home / name
-            folder.mkdir(parents=True, exist_ok=True)
-            env[key] = str(folder)
-    return env
-
-
-async def run_process(
-    args: Sequence[str],
-    stdin: bytes,
-    cwd: str,
-    seconds: float,
-    provider: Optional[str] = None,
-) -> tuple[int, bytes]:
-    """Run ``args`` with ``stdin``; returns the exit code and standard output."""
-    try:
-        process = await asyncio.create_subprocess_exec(
-            *args,
-            stdin=asyncio.subprocess.PIPE,
-            stdout=asyncio.subprocess.PIPE,
-            stderr=asyncio.subprocess.DEVNULL,
-            cwd=cwd,
-            env=isolated_environment(provider=provider),
-            creationflags=0x08000000 if os.name == "nt" else 0,  # CREATE_NO_WINDOW
-        )
-    except OSError as error:
-        raise AiCliError("無法啟動模型程式") from error
-    try:
-        output, _ = await asyncio.wait_for(process.communicate(stdin), seconds)
-    except BaseException as error:
-        if process.returncode is None:
-            process.kill()
-            await process.wait()
-        if isinstance(error, asyncio.TimeoutError):
-            raise AiCliError("模型回覆逾時") from error
-        raise
-    return process.returncode or 0, output
-
-
-def _tokens(usage: Any) -> int:
-    """Input plus output tokens from a tool's usage report (cached input included)."""
-    if not isinstance(usage, dict):
-        return 0
-    total = 0
-    for key in (
-        "input_tokens",
-        "output_tokens",
-        "cache_creation_input_tokens",
-        "cache_read_input_tokens",
-    ):
-        value = usage.get(key)
-        if type(value) is int and value > 0:
-            total += value
-    return total
-
-
-def _events(output: bytes):
-    for line in output.decode("utf-8", "replace").splitlines():
-        try:
-            event = json.loads(line)
-        except ValueError:
-            continue
-        if isinstance(event, dict):
-            yield event
-
-
-class UsageLog:
-    """Today's use of each model, kept in a small JSON file the panel reads.
-
-    Layout::
-
-        {"date": "2026-11-04",
-         "providers": {"claude": {"installed": true, "model": "haiku",
-                                  "calls": 3, "failures": 1, "tokens": 51234,
-                                  "down_until": 1793836800.0}}}
-
-    ``down_until`` is wall-clock time (seconds); the counters restart each day.
-    Writing never raises: the panel's numbers must not break a reply.
-    """
-
-    def __init__(self, path: str = USAGE_FILE, today=date.today, now=time.time):
-        self.path = Path(path)
-        self._today = today
-        self._now = now
-        self._data: Optional[dict[str, Any]] = None
-
-    def _load(self) -> dict[str, Any]:
-        if self._data is None:
-            try:
-                data = json.loads(self.path.read_text(encoding="utf-8"))
-            except (OSError, ValueError):
-                data = {}
-            self._data = data if isinstance(data, dict) else {}
-        today = self._today().isoformat()
-        same_day = self._data.get("date") == today
-        old = self._data.get("providers")
-        old = old if isinstance(old, dict) else {}
-        providers = {}
-        for name in PROVIDERS:
-            entry = old.get(name)
-            entry = entry if isinstance(entry, dict) else {}
-
-            def number(key: str, kind: type, entry=entry) -> Any:
-                # counters restart each day; a damaged value starts over too
-                value = entry.get(key)
-                return value if same_day and type(value) is kind else kind()
-
-            providers[name] = {
-                "installed": entry.get("installed") is True,
-                "model": (
-                    entry.get("model") if isinstance(entry.get("model"), str) else ""
-                ),
-                "calls": number("calls", int),
-                "failures": number("failures", int),
-                "tokens": number("tokens", int),
-                "down_until": number("down_until", float),
-            }
-        self._data = {"date": today, "providers": providers}
-        return self._data
-
-    def _save(self) -> None:
-        try:
-            self.path.parent.mkdir(parents=True, exist_ok=True)
-            temporary = self.path.with_suffix(".tmp")
-            temporary.write_text(json.dumps(self._data), encoding="utf-8")
-            os.replace(temporary, self.path)
-        except OSError:
-            pass
-
-    def installed(self, found: dict[str, bool]) -> None:
-        data = self._load()
-        for name, present in found.items():
-            data["providers"][name]["installed"] = present
-        self._save()
-
-    def record(self, provider: str, model: str, tokens: int, ok: bool) -> None:
-        entry = self._load()["providers"][provider]
-        entry["installed"] = True
-        entry["model"] = model
-        entry["calls"] += 1
-        entry["tokens"] += max(tokens, 0)
-        if ok:
-            entry["down_until"] = 0.0
-        else:
-            entry["failures"] += 1
-            entry["down_until"] = self._now() + DOWN_SECONDS
-        self._save()
+from src.services.ai_cli.base import AiCliError
+from src.services.ai_cli.base import Answer
+from src.services.ai_cli.base import CLAUDE
+from src.services.ai_cli.base import CODEX_DISABLED
+from src.services.ai_cli.base import DOWN_SECONDS
+from src.services.ai_cli.base import GPT
+from src.services.ai_cli.base import HOME
+from src.services.ai_cli.base import MAX_DRAWING_BYTES
+from src.services.ai_cli.base import MAX_DRAWINGS
+from src.services.ai_cli.base import MAX_RUNNING
+from src.services.ai_cli.base import PROVIDERS
+from src.services.ai_cli.base import QUEUE_SECONDS
+from src.services.ai_cli.base import Runner
+from src.services.ai_cli.base import USAGE_FILE
+from src.services.ai_cli.process import _events
+from src.services.ai_cli.process import _tokens
+from src.services.ai_cli.process import child_environment
+from src.services.ai_cli.process import find_claude
+from src.services.ai_cli.process import find_codex
+from src.services.ai_cli.process import isolated_environment
+from src.services.ai_cli.process import run_process
+from src.services.ai_cli.usage import UsageLog
 
 
 class AiCli:
@@ -668,3 +369,29 @@ def shared() -> AiCli:
     if _shared is None:
         _shared = AiCli(usage=UsageLog())
     return _shared
+
+
+__all__ = [
+    "GPT",
+    "CLAUDE",
+    "AiCli",
+    "AiCliError",
+    "Answer",
+    "CODEX_DISABLED",
+    "DOWN_SECONDS",
+    "HOME",
+    "MAX_DRAWINGS",
+    "MAX_DRAWING_BYTES",
+    "MAX_RUNNING",
+    "PROVIDERS",
+    "QUEUE_SECONDS",
+    "Runner",
+    "USAGE_FILE",
+    "UsageLog",
+    "child_environment",
+    "find_claude",
+    "find_codex",
+    "isolated_environment",
+    "run_process",
+    "shared",
+]

@@ -28,7 +28,7 @@ def test_map_game_biz():
 
 
 def test_to_traditional_chinese():
-    from src.services.genshin_service import to_traditional_chinese
+    from src.services.text_converter import to_traditional_chinese
 
     assert to_traditional_chinese("混沌回忆") == "混沌回憶"
     assert to_traditional_chinese("虚构叙事") == "虛構敘事"
@@ -36,3 +36,12 @@ def test_to_traditional_chinese():
     assert to_traditional_chinese("造象立说其四") == "造像立說其四"
     assert to_traditional_chinese("偶像螟蝗·难度04") == "偶像螟蝗·難度04"
     assert to_traditional_chinese("当前赛季") == "當前賽季"
+
+
+def test_the_key_is_read_from_the_env_file_at_the_root_of_the_checkout():
+    from pathlib import Path
+
+    from src.services.genshin_service import ENV_FILE
+
+    root = Path(__file__).resolve().parents[2]
+    assert ENV_FILE == root / ".env"

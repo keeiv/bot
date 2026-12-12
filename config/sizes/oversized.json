@@ -2,11 +2,5 @@
   "src/control_panel/app.py": 686,
   "src/control_panel/data_browser.py": 669,
   "src/control_panel/render.py": 750,
-  "src/locales/help.py": 653,
-  "src/services/ai_cli.py": 670,
-  "src/services/endfield_service.py": 806,
-  "src/services/genshin_service.py": 1036,
-  "src/services/pet_service.py": 621,
-  "src/services/text_converter.py": 708,
-  "src/services/tool_quota.py": 682
+  "src/locales/help.py": 653
 }
