@@ -16,9 +16,9 @@ from unittest.mock import MagicMock
 import discord
 import pytest
 
-from src.utils import anti_spam as spam
-from src.utils.anti_spam import AntiSpamManager
-from src.utils.anti_spam import Evidence
+from src.services import anti_spam as spam
+from src.services.anti_spam import AntiSpamManager
+from src.services.anti_spam import Evidence
 
 GUILD = 77
 

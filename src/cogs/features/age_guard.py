@@ -9,7 +9,7 @@ from discord import app_commands
 from discord.ext import commands
 
 from src.services.age_guard_service import AgeGuardService
-from src.utils.config_manager import get_guild_log_channel
+from src.services.config_manager import get_guild_log_channel
 from src.utils.i18n import text as tx
 from src.utils.lang_context import localized
 from src.utils.storage_worker import run_storage

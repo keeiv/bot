@@ -8,10 +8,10 @@ from discord import app_commands
 from discord import ui
 from discord.ext import commands
 
-from src.utils.config_manager import get_guild_log_channel
-from src.utils.config_manager import get_guild_report_channel
-from src.utils.config_manager import set_guild_log_channel
-from src.utils.config_manager import set_guild_report_channel
+from src.services.config_manager import get_guild_log_channel
+from src.services.config_manager import get_guild_report_channel
+from src.services.config_manager import set_guild_log_channel
+from src.services.config_manager import set_guild_report_channel
 from src.utils.i18n import text as tx
 from src.utils.lang_context import localized
 from src.utils.localized_ui import LocalizedView

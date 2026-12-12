@@ -278,7 +278,7 @@ class FakeSession:
 
 
 async def test_the_blacklist_api_has_a_timeout_and_backs_off_after_a_failure():
-    from src.utils.blacklist_manager import BlacklistManager
+    from src.services.blacklist_manager import BlacklistManager
 
     manager = BlacklistManager("key", "https://example.invalid")
     await manager.setup()
@@ -293,7 +293,7 @@ async def test_the_blacklist_api_has_a_timeout_and_backs_off_after_a_failure():
 
 
 async def test_messages_sent_together_share_one_blacklist_lookup():
-    from src.utils.blacklist_manager import BlacklistManager
+    from src.services.blacklist_manager import BlacklistManager
 
     manager = BlacklistManager("key", "https://example.invalid")
     manager.session = FakeSession(delay=0.05)
@@ -303,7 +303,7 @@ async def test_messages_sent_together_share_one_blacklist_lookup():
 
 
 async def test_the_blacklist_cache_does_not_grow_without_bound(monkeypatch):
-    from src.utils.blacklist_manager import BlacklistManager
+    from src.services.blacklist_manager import BlacklistManager
 
     monkeypatch.setattr(BlacklistManager, "API_CACHE_LIMIT", 10)
     manager = BlacklistManager("key", "https://example.invalid")

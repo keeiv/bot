@@ -11,10 +11,10 @@ from discord import app_commands
 from discord.ext import commands
 from discord.ext import tasks
 
+from src.services.github_manager import get_github_manager
+from src.services.github_manager import GitHubAPIManager
+from src.services.github_manager import init_github_manager
 from src.services.github_watch_service import GithubWatchService
-from src.utils.github_manager import get_github_manager
-from src.utils.github_manager import GitHubAPIManager
-from src.utils.github_manager import init_github_manager
 from src.utils.i18n import text as tx
 from src.utils.lang_context import localized
 from src.utils.storage_worker import run_storage

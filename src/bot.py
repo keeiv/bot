@@ -10,8 +10,8 @@ from discord import app_commands
 from discord.ext import commands
 from dotenv import load_dotenv
 
+from src.services.blacklist_manager import BlacklistManager
 from src.services.global_ban_service import ban_now
-from src.utils.blacklist_manager import BlacklistManager
 from src.utils.command_sync import sync_global
 from src.utils.command_translator import CommandTranslator
 from src.utils.event_errors import StorageOutageLog

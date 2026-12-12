@@ -14,6 +14,7 @@ from dotenv import set_key
 import genshin
 import pydantic
 
+from src.services.text_converter import to_traditional_chinese
 from src.utils.document_store import open_document
 from src.utils.document_store import read_document
 from src.utils.document_store import write_document
@@ -21,7 +22,6 @@ from src.utils.i18n import current_lang
 from src.utils.i18n import text as tx
 from src.utils.lang_context import localized
 from src.utils.storage_worker import run_storage
-from src.utils.text_converter import to_traditional_chinese
 
 logger = logging.getLogger(__name__)
 

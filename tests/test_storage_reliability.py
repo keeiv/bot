@@ -282,7 +282,7 @@ async def test_message_listener_storage_runs_outside_loop():
 
 
 async def test_blacklist_lookup_deadline_does_not_wait_for_slow_storage(monkeypatch):
-    from src.utils.blacklist_manager import BlacklistManager
+    from src.services.blacklist_manager import BlacklistManager
 
     manager = BlacklistManager()
     started, release = threading.Event(), threading.Event()
