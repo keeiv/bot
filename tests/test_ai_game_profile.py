@@ -514,8 +514,8 @@ def unreadable():
 
 
 def test_unreadable_entries_are_left_out_and_the_rest_kept():
-    from src.services.genshin_service import _each
-    from src.services.genshin_service import _readable
+    from src.services.genshin_service.parsing import _each
+    from src.services.genshin_service.parsing import _readable
 
     raw = {
         "avatar_list": [
