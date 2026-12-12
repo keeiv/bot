@@ -121,6 +121,14 @@ class AntiSpamManager(Detectors, JoinChecks, LockdownStore):
         """Return a detached snapshot; settings added since a guild saved get their defaults."""
         return copy.deepcopy({**DEFAULT_SETTINGS, **self._settings.get(guild_id, {})})
 
+    def _view(self, guild_id: int) -> dict[Any, Any]:
+        """The same settings without the copy, for code that only reads them.
+
+        Every message is checked against these, so the copy is worth saving.
+        Nothing may change the result or the lists inside it.
+        """
+        return {**DEFAULT_SETTINGS, **self._settings.get(guild_id, {})}
+
     def update_settings(self, guild_id: int, updates: dict[Any, Any]) -> None:
         with self._settings_lock:
             proposed = copy.deepcopy(self._settings)
@@ -174,7 +182,7 @@ class AntiSpamManager(Detectors, JoinChecks, LockdownStore):
         self, guild_id: int, member: discord.Member, channel_id: int
     ) -> bool:
         """Check whether the member or channel is whitelisted."""
-        s = self.get_settings(guild_id)
+        s = self._view(guild_id)
         if channel_id in s["whitelisted_channels"]:
             return True
         member_role_ids = {r.id for r in member.roles}
@@ -204,7 +212,7 @@ class AntiSpamManager(Detectors, JoinChecks, LockdownStore):
 
         Returns: [(detection_type, action, detail_text), ...]
         """
-        s = self.get_settings(guild_id)
+        s = self._view(guild_id)
         if not s["enabled"]:
             return []
 
@@ -348,7 +356,7 @@ class AntiSpamManager(Detectors, JoinChecks, LockdownStore):
 
     def is_invite_link(self, content: str, guild_id: int) -> bool:
         """Quick check for an invite link."""
-        s = self.get_settings(guild_id)
+        s = self._view(guild_id)
         return bool(s["invite_auto_delete"] and INVITE_RE.search(content))
 
     def reset_user(self, guild_id: int, user_id: int) -> None:

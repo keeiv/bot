@@ -41,20 +41,20 @@ async def test_giveaway_restart_keeps_both_views():
 
 async def test_repeated_initialization_no_task_leak():
     from src.utils.database_manager import get_database_manager
-    from src.utils.runtime import close_optimizations
-    from src.utils.runtime import initialize_optimizations
+    from src.utils.runtime import close_shared_services
+    from src.utils.runtime import start_shared_services
 
     try:
-        await initialize_optimizations()
+        await start_shared_services()
         first = get_database_manager()
         task = first._cleanup_task
-        await initialize_optimizations()
+        await start_shared_services()
         assert first is get_database_manager()
         assert get_database_manager()._cleanup_task is task
     finally:
-        await close_optimizations()
+        await close_shared_services()
     assert task.done()
-    await close_optimizations()
+    await close_shared_services()
 
 
 async def test_auto_role_verification_member_api():

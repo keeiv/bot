@@ -185,6 +185,12 @@ class AgeGuard(commands.Cog):
         if not isinstance(message.author, discord.Member):
             return
 
+        # The text is checked first: nearly every message stops here, without
+        # a trip to the storage worker for the server's settings.
+        age = self.service.detect_underage(message.content or "")
+        if age is None:
+            return
+
         cfg = await run_storage(self.service.get_config, message.guild.id)
         if not cfg.get("enabled", False):
             return
@@ -192,10 +198,6 @@ class AgeGuard(commands.Cog):
         adult_role_id = cfg.get("adult_role_id")
         punishment_role_id = cfg.get("punishment_role_id")
         if not adult_role_id and not punishment_role_id:
-            return
-
-        age = self.service.detect_underage(message.content or "")
-        if age is None:
             return
 
         member = message.author

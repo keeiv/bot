@@ -27,6 +27,20 @@ def isolate_services(tmp_path, monkeypatch):
     from src.services import language_service
 
     monkeypatch.setattr(language_service, "_service", None)
+    # These two paths are absolute, so leaving the working directory is not enough.
+    from src.services import blacklist_manager
+
+    for name in ("LOCAL_BLACKLIST_FILE", "APPEALS_FILE"):
+        monkeypatch.setattr(
+            blacklist_manager,
+            name,
+            str(
+                tmp_path
+                / "data"
+                / "storage"
+                / os.path.basename(getattr(blacklist_manager, name))
+            ),
+        )
     original_connect = socket.socket.connect
     original_connect_ex = socket.socket.connect_ex
 

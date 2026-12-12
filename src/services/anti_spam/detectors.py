@@ -174,7 +174,7 @@ class Detectors:
         signature: str,
     ) -> List[Tuple[float, int, int, str]]:
         """Note this message; return this member's recent messages (this one included)."""
-        keep = max(RECENT_SECONDS, self.get_settings(guild_id)["similar_window"])
+        keep = max(RECENT_SECONDS, self._view(guild_id)["similar_window"])
         recent = [
             m for m in self.recent_messages[guild_id][user_id] if now - m[0] < keep
         ]

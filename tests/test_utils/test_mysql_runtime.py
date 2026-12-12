@@ -65,3 +65,36 @@ def test_failed_preflight_cleans_lock(monkeypatch):
     with pytest.raises(StorageError):
         main.main()
     assert not main.os.path.exists("bot.lock")
+
+
+def test_a_lock_file_only_counts_while_its_process_is_alive(monkeypatch, tmp_path):
+    from src import main
+
+    monkeypatch.chdir(tmp_path)
+    assert main.already_running() is False
+
+    lock = tmp_path / "bot.lock"
+    lock.write_text(str(main.os.getpid()), encoding="utf-8")
+    assert main.already_running() is True
+
+    monkeypatch.setattr(main.psutil, "pid_exists", lambda pid: False)
+    assert main.already_running() is False
+
+    lock.write_text("not a number", encoding="utf-8")
+    assert main.already_running() is False
+
+
+def test_a_second_instance_stops_without_touching_the_lock(monkeypatch, tmp_path):
+    from src import main
+
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(main, "TOKEN", "test-only")
+    monkeypatch.setattr(main.signal, "signal", Mock())
+    started = Mock()
+    monkeypatch.setattr(main, "Bot", started)
+    lock = tmp_path / "bot.lock"
+    lock.write_text(str(main.os.getpid()), encoding="utf-8")
+    with pytest.raises(SystemExit):
+        main.main()
+    started.assert_not_called()
+    assert lock.read_text(encoding="utf-8") == str(main.os.getpid())

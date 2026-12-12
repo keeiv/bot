@@ -52,20 +52,16 @@ class MessageLogger(commands.Cog):
         """Keep a message's content for the edit and delete log (only in servers with a log channel)."""
         if message.author.bot or message.guild is None:
             return
-        if not await self.logging(message.guild.id):
-            return
-        if not (
-            await run_storage(self.service.get_record, message.guild.id, message.id)
-        ):
-            await run_storage(
-                self.service.add_record,
-                message.guild.id,
-                message.id,
-                message.content,
-                message.author.id,
-                message.channel.id,
-                message.attachments or None,
-            )
+        # add_record keeps the first copy of a message delivered twice.
+        await run_storage(
+            self.service.keep_message,
+            message.guild.id,
+            message.id,
+            message.content,
+            message.author.id,
+            message.channel.id,
+            message.attachments or None,
+        )
 
     @commands.Cog.listener()
     @localized("before")
