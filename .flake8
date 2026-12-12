@@ -1,5 +1,4 @@
 [flake8]
-# Code style standards for multilingual Discord bot
 max-line-length = 88
 extend-ignore =
     B001,
@@ -20,21 +19,12 @@ extend-ignore =
     D415
 exclude = .git,__pycache__,.venv,venv,build,dist
 
-# Naming conventions (supports multilingual)
-# Variable names: descriptive snake_case (English or Chinese)
-# Function names: verb-based snake_case (English or Chinese)
-# Class names: noun-based PascalCase (English or Chinese)
-# Constants: UPPER_CASE (English or Chinese)
-
-# Import organization
 import-order-style = google
 application-import-names = src
 
-# Documentation requirements
 require-plugins =
     flake8-docstrings,
     flake8-bugbear,
     flake8-comprehensions
 
-# Docstring standards (Google style, supports multilingual)
 docstring-convention = google

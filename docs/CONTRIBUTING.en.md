@@ -11,7 +11,7 @@
 
 # Contributing
 
-Bug fixes, features, tests and documentation updates are all welcome. Most contributions go through a fork and pull request; maintainers may commit directly to `main` for changes whose scope has already been agreed.
+Bug fixes, features, tests and documentation updates are all welcome. Every change reaches `main` through a pull request: outside contributions from a fork, maintainers from a branch. `main` is protected, a pull request is merged only once all of CI passes, and nobody can push to it directly.
 
 > [!NOTE]
 > This is a translation of the [Chinese contributing guide](../CONTRIBUTING.md), which remains the primary version. Pages marked (Chinese) are only available in Chinese for now.
@@ -22,9 +22,13 @@ Small fixes and documentation updates can go straight to a PR. For new dependenc
 
 ## Using AI tools
 
-This project has nothing against AI. A contribution written, refactored or checked with the help of AI tools is treated the same as one written by hand. It needs no label and is not turned down for it, and we have written AI plugins for this project: [BOT.dev](https://github.com/keeiv/bot-dev) for Claude Code and [BOT.dev for Codex](https://github.com/keeiv/bot-dev-codex) for Codex. See [AI plugins](#ai-plugins) below.
+**Writing code with the help of AI is allowed**, and no contribution is turned down for it. We have also written AI plugins for this project: [BOT.dev](https://github.com/keeiv/bot-dev) for Claude Code and [BOT.dev for Codex](https://github.com/keeiv/bot-dev-codex) for Codex. See [AI plugins](#ai-plugins) below. The conditions follow; CI checks the first two, and a pull request that fails them cannot be merged:
 
-There is one condition: **a pull request is merged only when it has no security problems.** Whoever wrote the code, and with whatever tool, a security problem found in review or by CI keeps it from passing until it is fixed. Before you send one, make sure that:
+- **An AI is not a co-author.** The co-author lines at the end of a commit message (`Co-authored-by:`) must not name an AI tool, and a tool's signature such as "Generated with …" must not be left in. CI reads every commit in the PR: each co-author must be a person's GitHub account, named by their noreply address (`ID+login@users.noreply.github.com`). This holds for the maintainers too. If it stops you, reword those commit messages and push again.
+- **Outside contributors say whether AI was used.** Tick one box under "AI 輔助" in the PR description. With neither or both ticked, CI does not pass. The maintainers do not fill it in. After editing the description, close and reopen the PR (or push another commit) to run the check again.
+- **The responsibility is yours.** You answer for what you send: if something goes wrong, it falls on the person who sent it, not on the tool.
+
+**A pull request is merged only when it has no security problems.** Whoever wrote the code, and with whatever tool, a security problem found in review or by CI keeps it from passing until it is fixed. Before you send one, make sure that:
 
 - You have read and understood every line you send, and can explain in review why it is written that way. Do not send code you cannot follow.
 - No token, password or key is hard-coded, and no secret reaches a log, an error message or a reply.
@@ -140,12 +144,19 @@ python -m black src services tests
 Before committing, run the same checks as CI:
 
 ```bash
-python -m pytest -v --cov=src --cov-report=xml
+python config/sizes/check_sizes.py
+python -m pytest -q
 python -m flake8 src services tests
 python -m black --check src services tests
 python -m isort --check-only src services tests
 python -m bandit -r src services -ll
 ```
+
+### File sizes
+
+A Python file under `src` or `services` may run to 600 lines. The files that were already longer when this check came in are listed in `config/sizes/oversized.json` with the length they had: each may shrink, never grow, and leaves the list once it is within 600 lines. No new file joins the list; one that grows past the limit is split into modules that each do one thing. After shortening a listed file, run `python config/sizes/check_sizes.py --update` and commit the list with it.
+
+### About tests
 
 New tests should check observable behavior, error handling or data integrity; avoid hitting production services or mirroring implementation details. For text-only changes, reviewing the content, links and diff is enough; there's no need to restart the bot.
 
@@ -159,8 +170,9 @@ Commit messages and PR titles use Conventional Commits prefixes followed by a sh
 - `style:` formatting
 - `refactor:` refactoring
 - `test:` tests
+- `chore:` chores
 
-A PR description should cover the problem, the new behavior and how you verified it. If it involves a data migration, also describe backups, compatibility and how to roll back, and link any related issue. The bot and the website live in separate repositories, so submit cross-project changes to each one separately.
+A PR description follows the template's three sections: **問題** (what is wrong or missing now), **變更** (what changed and how it behaves afterwards) and **驗證** (the checks you actually ran and their results, and the ones you did not run). Outside contributors also tick a box under "AI 輔助"; the maintainers do not. If it involves a data migration, also describe backups, compatibility and how to roll back, and link any related issue. The bot and the website live in separate repositories, so submit cross-project changes to each one separately.
 
 A PR with a security problem is not merged; see the checklist under [Using AI tools](#using-ai-tools). It applies to every contribution, not only those made with a tool.
 

@@ -23,7 +23,7 @@
 [功能一覽](#功能一覽) ·
 [快速開始](#快速開始) ·
 [開發指南](docs/DEVELOPMENT.md) ·
-[文件導覽](docs/Home.md)
+[設定與排查](docs/operations.md)
 
 </div>
 
@@ -81,11 +81,11 @@
 > [!IMPORTANT]
 > 防破壞只有伺服器擁有者能設定（`nuke`、`nuke_trust`、`nuke_restore`），不受 `setup` 總開關影響；擁有者與 BOT. 自己的操作不計，突襲期間封禁或踢出這波突襲帳號也不計。拔除的身分組會先記錄，誤判時用 `nuke_restore` 還原。BOT. 只能處理身分組低於自己的成員，請把 BOT. 的身分組放在管理身分組之上，並給它「查看審核日誌」權限。
 
-**黑名單與申訴**：`/blacklist add`／`remove`／`list`／`info` 管理本地黑名單並查詢 Mori.black 共享黑名單與 CatHome API（開發者限定）。被擋下的使用者可用 `/appeal` 提交、`/appeal_status` 查詢，由開發者審核；提交時沿用原本的封鎖原因，沒有另外填寫的表單。`global_ban` 會在 BOT. 所在的每個伺服器預先封禁（每 5 分鐘對齊一次，加入新伺服器時立即執行）；紀錄移除後，只解除 BOT. 自己做的封禁。接受申訴會移除本地黑名單或撤銷該次申訴所針對的 Mori.black 紀錄，CatHome API 的封鎖仍須由對方解除。詳見 [黑名單指南](BLACKLIST_GUIDE.md)。
+**黑名單與申訴**：`/blacklist add`／`remove`／`list`／`info` 管理本地黑名單並查詢 Mori.black 共享黑名單與 CatHome API（開發者限定）。被擋下的使用者可用 `/appeal` 提交、`/appeal_status` 查詢，由開發者審核；提交時沿用原本的封鎖原因，沒有另外填寫的表單。`global_ban` 會在 BOT. 所在的每個伺服器預先封禁（每 5 分鐘對齊一次，加入新伺服器時立即執行）；紀錄移除後，只解除 BOT. 自己做的封禁。接受申訴會移除本地黑名單或撤銷該次申訴所針對的 Mori.black 紀錄，CatHome API 的封鎖仍須由對方解除。詳見 [黑名單指南](docs/blacklist.md)。
 
 **舉報**：右鍵訊息 → 應用程式 → `舉報訊息`（英文介面為 `Report message`），送到 `/report_channel set` 設定的頻道；管理員可直接按按鈕禁言、封禁或警告，每個動作都附表單。`/report_channel status` 查看目前設定。
 
-**日誌**：`/message_log_settings` 指定頻道，記錄機器人快取得到的非機器人成員訊息編輯與單筆刪除，範圍與限制見 [訊息日誌指南](MESSAGE_LOGGER_README.md)。審計日誌記錄成員加入／離開、語音異動、身分組與暱稱變更，以及頻道建立、刪除與修改。
+**日誌**：`/message_log_settings` 指定頻道，記錄機器人快取得到的非機器人成員訊息編輯與單筆刪除，範圍與限制見 [訊息日誌指南](docs/message-log.md)。審計日誌記錄成員加入／離開、語音異動、身分組與暱稱變更，以及頻道建立、刪除與修改。
 
 **管理指令**：`/clear` 清除訊息、`/kick` 踢出、`/ban` 封禁、`/mute` 禁言、`/warn` 警告。
 
@@ -343,6 +343,7 @@ src/
   control_panel/        Windows 終端機控制台
 services/               獨立外部整合（GitHub 客戶端）
 tests/                  自動化測試（CI：Python 3.11–3.13 與 MySQL 8.4）
+config/                 CI 使用的檢查（檔案長度）
 docs/                   說明文件
 ```
 
@@ -367,10 +368,17 @@ docs/                   說明文件
 
 ## 參與貢獻
 
-歡迎錯誤修復、功能、測試與文件更新。先讀 [開發指南](docs/DEVELOPMENT.md) 與 [貢獻指南](CONTRIBUTING.md)；安裝、設定、部署與排查見 [文件導覽](docs/Home.md)。
+歡迎錯誤修復、功能、測試與文件更新。先讀 [開發指南](docs/DEVELOPMENT.md) 與 [貢獻指南](CONTRIBUTING.md)。所有變更都經 Pull Request 進入 `main`，CI 全部通過才能合併。
+
+| 文件 | 內容 |
+| --- | --- |
+| [開發指南](docs/DEVELOPMENT.md) | 專案結構、Cog 與 Service 的分工、儲存、測試 |
+| [貢獻指南](CONTRIBUTING.md) | 變更範圍、AI 工具的規定、檢查與提交格式 |
+| [設定、部署與排查](docs/operations.md) | 環境變數、文件鍵、儀表板 API、更新程序、常見問題 |
+| 功能說明 | [黑名單](docs/blacklist.md)、[訊息日誌](docs/message-log.md)、[夥伴](docs/pet.md)、[AI 聊天](docs/ai-chat.md)、[圖片審核](docs/image-review.md)、[檔案工具](docs/file-tools.md)、[NovaGrid](docs/novagrid.md)、[區網處理節點](docs/tool-worker.md) |
 
 > [!IMPORTANT]
-> 這個專案不排斥 AI：用 AI 工具協助完成的貢獻，和手寫的一視同仁。但 Pull Request 必須沒有安全隱患才會合併。不論程式出自誰、用什麼工具寫，只要發現安全問題，修好之前都不會通過。要求寫在貢獻指南的[使用 AI 工具](CONTRIBUTING.md#使用-ai-工具)。
+> 可以用 AI 工具協助，但 AI 不能列為共同作者：提交訊息裡的共同作者必須是真人的 GitHub 帳號，CI 會逐一檢查，不符合就擋下。外部貢獻者要在 PR 說明勾選有沒有使用 AI。有安全隱患的 Pull Request 不會合併。規定寫在貢獻指南的[使用 AI 工具](CONTRIBUTING.md#使用-ai-工具)。
 
 ## 授權
 

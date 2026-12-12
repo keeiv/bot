@@ -50,4 +50,4 @@ Discord 應用程式需啟用 Message Content intent；程式也使用伺服器�
 2. 沒有日誌：核對 `/message_log_settings` 的頻道、Bot 發送與嵌入權限、intents，以及事件是否屬於上述監聽範圍。
 3. 保存錯誤：MySQL 模式核對資料庫程序、連線、帳號權限及錯誤日誌；JSON 模式核對磁碟空間與目錄寫入權限。不得編輯遷移前 JSON 或回退舊快照來修復 MySQL 問題。
 
-設定與資料應透過指令或公開 Service 方法管理。開發與部署說明見 [文件導覽](docs/Home.md)。
+設定與資料應透過指令或公開 Service 方法管理。開發與部署說明見 [開發指南](DEVELOPMENT.md) 與 [設定、部署與排查](operations.md)。

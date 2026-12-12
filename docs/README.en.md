@@ -23,7 +23,7 @@ plus a web dashboard where you can set most of it up.
 [Features](#features) ·
 [Quick start](#quick-start) ·
 [Development guide](DEVELOPMENT.md) ·
-[Documentation](Home.md)
+[Configuration and troubleshooting](operations.md)
 
 </div>
 
@@ -84,11 +84,11 @@ Six actions are available: warn, delete message, mute, kick, ban and lock channe
 > [!IMPORTANT]
 > Only the server owner can configure anti-nuke (`nuke`, `nuke_trust`, `nuke_restore`), and the `setup` switch does not turn it off; the owner's and BOT.'s own actions never count, nor do bans and kicks of a raid's own accounts during that raid. Roles taken are recorded first, so `nuke_restore` gives them back after a false alarm. BOT. can only act on members below its own role: place BOT.'s role above your moderator roles and give it View Audit Log.
 
-**Blacklist and appeals**: `/blacklist add` / `remove` / `list` / `info` manage the local blacklist and look users up on the Mori.black shared blacklist and the CatHome API (developer only). Blocked users can file an appeal with `/appeal` and check on it with `/appeal_status`; a developer reviews each one. Appeals carry over the original block reason, so there is no form to fill in. A `global_ban` entry bans the user ahead of time in every server BOT. is in (checked every 5 minutes, and at once when BOT. joins a server); once the entry is gone, only the bans BOT. made are lifted. Accepting an appeal removes the local entry or revokes the Mori.black entries that appeal was about; a block on the CatHome API has to be lifted by CatHome. See the [blacklist guide](../BLACKLIST_GUIDE.md) (Chinese).
+**Blacklist and appeals**: `/blacklist add` / `remove` / `list` / `info` manage the local blacklist and look users up on the Mori.black shared blacklist and the CatHome API (developer only). Blocked users can file an appeal with `/appeal` and check on it with `/appeal_status`; a developer reviews each one. Appeals carry over the original block reason, so there is no form to fill in. A `global_ban` entry bans the user ahead of time in every server BOT. is in (checked every 5 minutes, and at once when BOT. joins a server); once the entry is gone, only the bans BOT. made are lifted. Accepting an appeal removes the local entry or revokes the Mori.black entries that appeal was about; a block on the CatHome API has to be lifted by CatHome. See the [blacklist guide](blacklist.md) (Chinese).
 
 **Reports**: right-click a message → Apps → `Report message`. Reports go to the channel chosen with `/report_channel set`, where admins can mute, ban or warn straight from the buttons (each opens a form). `/report_channel status` shows the current setup.
 
-**Logs**: `/message_log_settings` picks a channel for logging edits and single-message deletions by non-bot members, as long as the bot has the message cached. Scope and limits are covered in the [message log guide](../MESSAGE_LOGGER_README.md) (Chinese). The audit log records members joining and leaving, voice activity, role and nickname changes, and channels being created, deleted or edited.
+**Logs**: `/message_log_settings` picks a channel for logging edits and single-message deletions by non-bot members, as long as the bot has the message cached. Scope and limits are covered in the [message log guide](message-log.md) (Chinese). The audit log records members joining and leaving, voice activity, role and nickname changes, and channels being created, deleted or edited.
 
 **Moderation commands**: `/clear` (bulk-delete messages), `/kick`, `/ban`, `/mute`, `/warn`.
 
@@ -346,6 +346,7 @@ src/
   control_panel/        Windows terminal console
 services/               Standalone external integrations (GitHub client)
 tests/                  Automated tests (CI: Python 3.11–3.13 and MySQL 8.4)
+config/                 Checks run by CI (file sizes)
 docs/                   Documentation
 ```
 
@@ -370,10 +371,17 @@ Versions are pinned in one place, `pyproject.toml`. `requirements.txt` installs 
 
 ## Contributing
 
-Bug fixes, features, tests and documentation updates are welcome. Start with the [contributing guide](CONTRIBUTING.en.md) and the [development guide](DEVELOPMENT.md) (Chinese). For installation, configuration, deployment and troubleshooting, see the [documentation index](Home.md).
+Bug fixes, features, tests and documentation updates are welcome. Start with the [contributing guide](CONTRIBUTING.en.md) and the [development guide](DEVELOPMENT.md) (Chinese). Every change reaches `main` through a pull request, and is merged only once all of CI passes.
+
+| Document | What it covers |
+| --- | --- |
+| [Development guide](DEVELOPMENT.md) (Chinese) | Project layout, how cogs and services divide the work, storage, tests |
+| [Contributing guide](CONTRIBUTING.en.md) | Scope of changes, the rules on AI tools, checks and commit format |
+| [Configuration, deployment and troubleshooting](operations.md) (Chinese) | Environment variables, document keys, the dashboard API, updating, common problems |
+| Features (Chinese) | [Blacklist](blacklist.md), [message log](message-log.md), [companion](pet.md), [AI chat](ai-chat.md), [image review](image-review.md), [file tools](file-tools.md), [NovaGrid](novagrid.md), [LAN worker](tool-worker.md) |
 
 > [!IMPORTANT]
-> This project has nothing against AI: a contribution made with AI tools is treated the same as one written by hand. But a pull request is merged only when it has no security problems. Whoever wrote the code, and with whatever tool, a security problem found in it keeps the PR from passing until it is fixed. The requirements are in the contributing guide, under [Using AI tools](CONTRIBUTING.en.md#using-ai-tools).
+> AI tools may help, but an AI is never a co-author: every co-author named in a commit message must be a person's GitHub account. CI checks each one and stops the pull request otherwise. Outside contributors tick whether AI was used in the PR description. A pull request with a security problem is not merged. The rules are in the contributing guide, under [Using AI tools](CONTRIBUTING.en.md#using-ai-tools).
 
 ## License
 

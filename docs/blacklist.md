@@ -100,4 +100,4 @@ MORI_BLACK_TOKEN=
 
 `MORI_BLACK_TOKEN` 由擁有者在官網專案以 `npx tsx scripts/mori-admin.ts create "<名稱>" --owner` 發放（只顯示一次）；BOT. 使用擁有者權限，才能在接受申訴時撤銷其他應用程式新增的紀錄。
 
-金鑰只放在 Git 忽略的 `.env`。儲存與開發規範見 [開發指南](docs/DEVELOPMENT.md)，部署及故障排查見 [文件導覽](docs/Home.md)。
+金鑰只放在 Git 忽略的 `.env`。儲存與開發規範見 [開發指南](DEVELOPMENT.md)，部署及故障排查見 [設定、部署與排查](operations.md)。

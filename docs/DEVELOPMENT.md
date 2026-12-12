@@ -7,7 +7,7 @@
 | Python | 最低 3.11，目前部署使用 3.13；CI 在 Linux 測 3.11–3.13 |
 | 依賴 | 以 `pyproject.toml` 為準；`requirements.txt`、`requirements-dev.txt` 只是安裝入口 |
 | 儲存 | 正式環境 Oracle MySQL 8.4，另有 JSON 相容模式 |
-| 安裝與啟動 | 一行指令的快速安裝：`python install.py`（見 [README](../README.md#快速開始)）；手動步驟見 [安裝指南](Installation.md) |
+| 安裝與啟動 | 一行指令的快速安裝：`python install.py`（見 [README](../README.md#快速開始)） |
 | 提交規則 | [貢獻指南](../CONTRIBUTING.md) |
 
 ## 目錄
@@ -138,7 +138,7 @@ await interaction.followup.send(tx("management.saved"), ephemeral=True)
 
 - JSON 相容模式才讀寫本機檔案；資料庫失敗時**不會**退回搬移前的 JSON。
 - 運作歷史、快取、指標與審計資料另外使用資料表。
-- 搬移、原始檔保留與金鑰規則見 [README](../README.md#快速開始)，MySQL 細節見 [設定與儲存](Configuration.md)。
+- 搬移、原始檔保留與金鑰規則見 [README](../README.md#快速開始)，環境變數與文件鍵見 [設定、部署與排查](operations.md)。
 
 ## 區網節點
 
@@ -181,6 +181,7 @@ await interaction.followup.send(tx("management.saved"), ephemeral=True)
 提交前執行與 CI 相同的檢查：
 
 ```bash
+python config/sizes/check_sizes.py
 python -m pytest -q
 python -m flake8 src services tests
 python -m black --check src services tests
