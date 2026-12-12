@@ -20,7 +20,7 @@ from PIL import Image
 import pytest
 
 from src.cogs.features.ai_chat import AiChat
-from src.cogs.features.ai_chat import context_line
+from src.cogs.features.ai_chat.context import context_line
 from src.services import ai_cli
 from src.services import moderation_protocol as protocol
 from src.services.ai_chat_service import AiChatService
@@ -989,7 +989,7 @@ def dev_message(text, author):
 async def test_developers_switch_models_for_themselves_or_everyone(
     tmp_path, monkeypatch
 ):
-    from src.cogs.features import ai_chat
+    from src.cogs.features.ai_chat import developer as ai_chat
 
     monkeypatch.setattr(ai_chat, "DEVELOPER_IDS", {42})
     service, _ = chat(tmp_path, {})
@@ -1085,7 +1085,7 @@ async def test_a_reply_lost_because_discord_was_unreachable_is_refunded(tmp_path
 def test_a_large_drawing_is_shrunk_to_fit_the_upload_limit():
     import random
 
-    from src.cogs.features.ai_chat import fit_image
+    from src.cogs.features.ai_chat.context import fit_image
 
     random.seed(1)
     picture = Image.frombytes(

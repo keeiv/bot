@@ -728,7 +728,7 @@ def test_every_message_key_used_in_code_exists():
 
 
 def test_dynamic_keys_are_covered():
-    from src.cogs.core.settings import SETTING_CATEGORIES
+    from src.cogs.core.settings.views import SETTING_CATEGORIES
     from src.services.achievement_service import ACHIEVEMENTS
 
     keys = []
