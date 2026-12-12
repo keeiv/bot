@@ -3318,7 +3318,6 @@
   "data/storage/management.json",
   "data/storage/message_log.sqlite3",
   "data/storage/petition.json",
-  "data/storage/petition.png",
   "data/storage/pets/",
   "data/storage/pets/_index.json",
   "data/storage/shop.json",
@@ -3437,11 +3436,6 @@
     "user",
     "reason"
    ]
-  },
-  {
-   "aliases": [],
-   "name": "請求zas女裝",
-   "options": []
   }
  ],
  "routes": [

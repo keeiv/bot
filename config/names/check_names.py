@@ -17,7 +17,9 @@ the lock. When a change is truly meant, run
     python config/names/check_names.py --update
 
 and commit locked.json with it: the diff shows exactly what was renamed,
-added or removed. Descriptions and message text are not locked.
+added or removed. Descriptions and message text are not locked, and neither
+is anything in a file Git does not track: a private cog kept on one machine
+is nobody else's contract.
 """
 
 import asyncio
@@ -28,6 +30,7 @@ import json
 import os
 from pathlib import Path
 import re
+import subprocess  # nosec B404  # runs git with fixed arguments
 import sys
 import tempfile
 from typing import Any
@@ -55,6 +58,40 @@ def isolate() -> None:
     for name in CREDENTIALS:
         os.environ.pop(name, None)
     os.chdir(tempfile.mkdtemp(prefix="check-names-"))
+
+
+def tracked_modules() -> set[str] | None:
+    """The modules under src/ that Git tracks, or None when Git cannot say."""
+    try:
+        listed = subprocess.run(  # nosec B603 B607  # fixed arguments, no input
+            ["git", "ls-files", "src"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=True,
+        ).stdout
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    return {
+        line[:-3].replace("/", ".")
+        for line in listed.splitlines()
+        if line.endswith(".py")
+    }
+
+
+TRACKED = tracked_modules()
+
+
+def counted(module: str | None) -> bool:
+    """Whether a command defined in this module is part of the lock."""
+    return TRACKED is None or module is None or module in TRACKED
+
+
+def home(command: Any) -> str | None:
+    """The module a command was written in."""
+    callback = getattr(command, "callback", None)
+    return getattr(callback, "__module__", None) or getattr(command, "module", None)
 
 
 def flags(value: Any) -> list[str] | None:
@@ -110,6 +147,7 @@ def scan_source() -> dict[str, list[str]]:
     text = "\n".join(
         path.read_text(encoding="utf-8")
         for path in sorted((ROOT / "src").rglob("*.py"))
+        if counted(path.relative_to(ROOT).with_suffix("").as_posix().replace("/", "."))
     )
     return {
         "custom_ids": sorted(
@@ -152,7 +190,9 @@ async def collect() -> dict[str, Any]:
             discord.AppCommandType.message,
         ):
             commands += [
-                describe(command) for command in bot.tree.get_commands(type=kind)
+                describe(command)
+                for command in bot.tree.get_commands(type=kind)
+                if counted(home(command))
             ]
         found["app_commands"] = sorted(
             commands, key=lambda command: (command["kind"], command["name"])
@@ -165,12 +205,14 @@ async def collect() -> dict[str, Any]:
                     "options": list(command.clean_params),
                 }
                 for command in bot.walk_commands()
+                if counted(home(command))
             ),
             key=lambda command: command["name"],
         )
         found["persistent_ids"] = sorted(
             str(getattr(item, "custom_id", None))
             for view in bot.persistent_views
+            if counted(type(view).__module__)
             for item in view.children
         )
         api = bot.get_cog("DashboardAPI")
