@@ -156,7 +156,7 @@ python -m bandit -r src -ll
 
 ### 名稱鎖定
 
-伺服器、已保存的資料與網站靠名字認得機器人：指令與選項的名稱、按鈕與表單的 `custom_id`、儀表板 API 的路由、文件鍵與資料表名稱、環境變數名稱。這些都記在 `config/names/locked.json`，CI 會載入全部 Cog 逐一比對：鎖定的名稱不能消失或改變，新增的也要加入清單。確實要新增或改名時，執行 `python config/names/check_names.py --update`，把 `locked.json` 一起提交，差異會清楚列出改了哪些名稱。說明文字與訊息內容不在鎖定範圍。
+伺服器、已保存的資料與網站靠名字認得機器人：指令與選項的名稱、每個 Cog 的名稱與它監聽的事件和背景迴圈、按鈕與表單的 `custom_id`、儀表板 API 的路由、文件鍵與資料表名稱、環境變數名稱。這些都記在 `config/names/locked.json`，CI 會載入全部 Cog 逐一比對：鎖定的名稱不能消失或改變，新增的也要加入清單。確實要新增或改名時，執行 `python config/names/check_names.py --update`，把 `locked.json` 一起提交，差異會清楚列出改了哪些名稱。說明文字與訊息內容不在鎖定範圍。
 
 ### 關於測試
 

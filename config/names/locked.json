@@ -1,6 +1,7 @@
 {
  "app_commands": [
   {
+   "checks": 0,
    "contexts": null,
    "default_permissions": null,
    "guild_only": false,
@@ -10,6 +11,7 @@
    "options": []
   },
   {
+   "checks": 0,
    "contexts": null,
    "default_permissions": null,
    "guild_only": false,
@@ -30,6 +32,7 @@
    ]
   },
   {
+   "checks": 0,
    "contexts": null,
    "default_permissions": null,
    "guild_only": false,
@@ -50,6 +53,7 @@
    ]
   },
   {
+   "checks": 0,
    "contexts": null,
    "default_permissions": null,
    "guild_only": false,
@@ -59,6 +63,7 @@
    "options": []
   },
   {
+   "checks": 0,
    "contexts": null,
    "default_permissions": null,
    "guild_only": false,
@@ -68,6 +73,7 @@
    "options": []
   },
   {
+   "checks": 0,
    "contexts": [
     "dm_channel",
     "guild",
@@ -145,6 +151,7 @@
    ]
   },
   {
+   "checks": 0,
    "contexts": [
     "dm_channel",
     "guild",
@@ -241,6 +248,7 @@
    ]
   },
   {
+   "checks": 0,
    "contexts": null,
    "default_permissions": null,
    "guild_only": false,
@@ -250,6 +258,7 @@
    "options": []
   },
   {
+   "checks": 0,
    "contexts": null,
    "default_permissions": null,
    "guild_only": false,
@@ -259,6 +268,7 @@
    "options": []
   },
   {
+   "checks": 0,
    "contexts": [
     "dm_channel",
     "guild",
@@ -275,6 +285,7 @@
    "options": []
   },
   {
+   "checks": 0,
    "contexts": [
     "dm_channel",
     "guild",
@@ -311,6 +322,7 @@
    ]
   },
   {
+   "checks": 0,
    "contexts": null,
    "default_permissions": 8,
    "guild_only": false,
@@ -334,6 +346,7 @@
    ]
   },
   {
+   "checks": 0,
    "contexts": null,
    "default_permissions": null,
    "guild_only": false,
@@ -343,6 +356,7 @@
    "options": []
   },
   {
+   "checks": 0,
    "contexts": null,
    "default_permissions": null,
    "guild_only": false,
@@ -352,6 +366,7 @@
    "options": []
   },
   {
+   "checks": 0,
    "contexts": null,
    "default_permissions": 8,
    "guild_only": false,
@@ -361,6 +376,7 @@
    "options": []
   },
   {
+   "checks": 0,
    "contexts": [
     "dm_channel",
     "guild",
@@ -377,6 +393,7 @@
    "options": []
   },
   {
+   "checks": 0,
    "contexts": null,
    "default_permissions": null,
    "guild_only": false,
@@ -424,6 +441,7 @@
   {
    "children": [
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -444,6 +462,7 @@
      ]
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -464,6 +483,7 @@
      ]
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -473,6 +493,7 @@
      "options": []
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -492,6 +513,7 @@
   {
    "children": [
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -512,6 +534,7 @@
      ]
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -541,6 +564,7 @@
      ]
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -550,6 +574,7 @@
      "options": []
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -580,6 +605,7 @@
   {
    "children": [
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -630,6 +656,7 @@
      ]
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -670,6 +697,7 @@
      ]
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -720,6 +748,7 @@
      ]
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -760,6 +789,7 @@
      ]
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -800,6 +830,7 @@
      ]
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -860,6 +891,7 @@
      ]
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -869,6 +901,7 @@
      "options": []
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -909,6 +942,7 @@
      ]
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -929,6 +963,7 @@
      ]
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -959,6 +994,7 @@
      ]
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -1009,6 +1045,7 @@
      ]
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -1029,6 +1066,7 @@
      ]
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -1059,6 +1097,7 @@
      ]
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -1089,6 +1128,7 @@
      ]
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -1159,6 +1199,7 @@
      ]
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -1179,6 +1220,7 @@
      ]
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -1239,6 +1281,7 @@
      ]
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -1248,6 +1291,7 @@
      "options": []
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -1301,6 +1345,7 @@
   {
    "children": [
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -1310,6 +1355,7 @@
      "options": []
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -1330,6 +1376,7 @@
      ]
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -1390,6 +1437,7 @@
   {
    "children": [
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -1439,6 +1487,7 @@
      ]
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -1459,6 +1508,7 @@
      ]
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -1468,6 +1518,7 @@
      "options": []
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -1498,6 +1549,7 @@
   {
    "children": [
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -1518,6 +1570,7 @@
      ]
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -1538,6 +1591,7 @@
      ]
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -1558,6 +1612,7 @@
      ]
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -1601,6 +1656,7 @@
   {
    "children": [
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -1621,6 +1677,7 @@
      ]
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -1661,6 +1718,7 @@
   {
    "children": [
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -1681,6 +1739,7 @@
      ]
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -1690,6 +1749,7 @@
      "options": []
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -1720,6 +1780,7 @@
      ]
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -1740,6 +1801,7 @@
      ]
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -1749,6 +1811,7 @@
      "options": []
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -1758,6 +1821,7 @@
      "options": []
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -1777,6 +1841,7 @@
   {
    "children": [
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -1797,6 +1862,7 @@
      ]
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -1806,6 +1872,7 @@
      "options": []
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -1836,6 +1903,7 @@
      ]
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -1909,6 +1977,7 @@
   {
    "children": [
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -1942,6 +2011,7 @@
      ]
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -1971,6 +2041,7 @@
      ]
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -1980,6 +2051,7 @@
      "options": []
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -2017,6 +2089,7 @@
      ]
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -2064,6 +2137,7 @@
      ]
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -2101,6 +2175,7 @@
      ]
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -2110,6 +2185,7 @@
      "options": []
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -2130,6 +2206,7 @@
      ]
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -2139,6 +2216,7 @@
      "options": []
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -2165,6 +2243,7 @@
   {
    "children": [
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -2208,6 +2287,7 @@
      ]
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -2217,6 +2297,7 @@
      "options": []
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -2258,6 +2339,7 @@
      ]
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -2267,6 +2349,7 @@
      "options": []
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -2276,6 +2359,7 @@
      "options": []
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -2285,6 +2369,7 @@
      "options": []
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -2305,6 +2390,7 @@
      ]
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -2369,6 +2455,7 @@
      ]
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -2378,6 +2465,7 @@
      "options": []
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -2387,6 +2475,7 @@
      "options": []
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -2456,6 +2545,7 @@
      ]
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -2465,6 +2555,7 @@
      "options": []
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -2474,6 +2565,7 @@
      "options": []
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -2483,6 +2575,7 @@
      "options": []
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -2503,6 +2596,7 @@
      ]
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -2542,6 +2636,7 @@
      ]
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -2596,6 +2691,7 @@
   {
    "children": [
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -2619,6 +2715,7 @@
      ]
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -2628,6 +2725,7 @@
      "options": []
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -2647,6 +2745,7 @@
   {
    "children": [
     {
+     "checks": 1,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -2656,6 +2755,7 @@
      "options": []
     },
     {
+     "checks": 1,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -2709,6 +2809,7 @@
      ]
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -2728,6 +2829,7 @@
   {
    "children": [
     {
+     "checks": 1,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -2751,6 +2853,7 @@
      ]
     },
     {
+     "checks": 1,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -2770,6 +2873,7 @@
   {
    "children": [
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -2800,6 +2904,7 @@
      ]
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -2840,6 +2945,7 @@
   {
    "children": [
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -2849,6 +2955,7 @@
      "options": []
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -2893,6 +3000,7 @@
      ]
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -2912,6 +3020,7 @@
   {
    "children": [
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -2921,6 +3030,7 @@
      "options": []
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -2951,6 +3061,7 @@
      ]
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -3024,6 +3135,7 @@
      ]
     },
     {
+     "checks": 0,
      "contexts": null,
      "default_permissions": null,
      "guild_only": false,
@@ -3041,6 +3153,7 @@
    "name": "welcome"
   },
   {
+   "checks": 0,
    "contexts": null,
    "default_permissions": null,
    "guild_only": false,
@@ -3091,6 +3204,7 @@
    ]
   },
   {
+   "checks": 0,
    "contexts": null,
    "default_permissions": null,
    "guild_only": false,
@@ -3100,6 +3214,7 @@
    "options": []
   },
   {
+   "checks": 0,
    "contexts": null,
    "default_permissions": null,
    "guild_only": false,
@@ -3130,6 +3245,7 @@
    ]
   },
   {
+   "checks": 0,
    "contexts": null,
    "default_permissions": null,
    "guild_only": false,
@@ -3150,6 +3266,7 @@
    ]
   },
   {
+   "checks": 0,
    "contexts": [
     "dm_channel",
     "guild",
@@ -3166,6 +3283,7 @@
    "options": []
   },
   {
+   "checks": 0,
    "contexts": null,
    "default_permissions": null,
    "guild_only": false,
@@ -3196,6 +3314,7 @@
    ]
   },
   {
+   "checks": 0,
    "contexts": null,
    "default_permissions": null,
    "guild_only": false,
@@ -3236,6 +3355,7 @@
    ]
   },
   {
+   "checks": 0,
    "contexts": null,
    "default_permissions": null,
    "guild_only": false,
@@ -3266,6 +3386,193 @@
    ]
   }
  ],
+ "cogs": {
+  "Achievements": {
+   "listeners": [],
+   "loops": []
+  },
+  "Admin": {
+   "listeners": [],
+   "loops": []
+  },
+  "AgeGuard": {
+   "listeners": [
+    "on_message: on_message"
+   ],
+   "loops": []
+  },
+  "AiChat": {
+   "listeners": [
+    "on_message: on_message",
+    "on_mhy_bound: on_mhy_bound",
+    "on_mhy_unbound: on_mhy_unbound"
+   ],
+   "loops": [
+    "refresh_profiles: 0.0s 30.0m 0.0h at None"
+   ]
+  },
+  "AntiSpam": {
+   "listeners": [
+    "on_audit_log_entry_create: on_audit_log_entry_create",
+    "on_member_join: on_member_join",
+    "on_message: on_message"
+   ],
+   "loops": [
+    "_lift_loop: 60.0s 0.0m 0.0h at None"
+   ]
+  },
+  "AuditLog": {
+   "listeners": [
+    "on_guild_channel_create: on_guild_channel_create",
+    "on_guild_channel_delete: on_guild_channel_delete",
+    "on_guild_channel_update: on_guild_channel_update",
+    "on_member_join: on_member_join",
+    "on_member_remove: on_member_remove",
+    "on_member_update: on_member_update",
+    "on_voice_state_update: on_voice_state_update"
+   ],
+   "loops": []
+  },
+  "Blacklist": {
+   "listeners": [
+    "on_ready: on_ready"
+   ],
+   "loops": []
+  },
+  "BotAppearance": {
+   "listeners": [],
+   "loops": []
+  },
+  "DashboardAPI": {
+   "listeners": [],
+   "loops": []
+  },
+  "Developer": {
+   "listeners": [
+    "on_message: on_message",
+    "on_ready: on_ready"
+   ],
+   "loops": []
+  },
+  "EndfieldCog": {
+   "listeners": [],
+   "loops": []
+  },
+  "ErrorHandler": {
+   "listeners": [
+    "on_command_error: on_command_error"
+   ],
+   "loops": []
+  },
+  "FileToolsCog": {
+   "listeners": [
+    "on_command_completion: on_command_completion",
+    "on_interaction: on_interaction",
+    "on_message: on_message"
+   ],
+   "loops": []
+  },
+  "GenshinCog": {
+   "listeners": [],
+   "loops": [
+    "_auto_signin_loop: 0.0s 30.0m 0.0h at None"
+   ]
+  },
+  "GithubWatch": {
+   "listeners": [],
+   "loops": [
+    "_poll_task: 30.0s 0.0m 0.0h at None"
+   ]
+  },
+  "Giveaway": {
+   "listeners": [
+    "on_ready: on_ready"
+   ],
+   "loops": [
+    "check_giveaways: 30.0s 0.0m 0.0h at None"
+   ]
+  },
+  "GlobalBan": {
+   "listeners": [
+    "on_guild_join: on_guild_join",
+    "on_member_unban: on_member_unban"
+   ],
+   "loops": [
+    "_round: 0.0s 5.0m 0.0h at None"
+   ]
+  },
+  "Language": {
+   "listeners": [
+    "on_guild_join: on_guild_join",
+    "on_ready: on_ready"
+   ],
+   "loops": []
+  },
+  "Management": {
+   "listeners": [
+    "on_member_join: on_member_join",
+    "on_member_update: on_member_update"
+   ],
+   "loops": [
+    "_repo_poll_task: 0.0s 5.0m 0.0h at None"
+   ]
+  },
+  "MessageLogger": {
+   "listeners": [
+    "on_message: on_message",
+    "on_message_delete: on_message_delete",
+    "on_message_edit: on_message_edit"
+   ],
+   "loops": [
+    "_cleanup_task: 0.0s 0.0m 24.0h at None"
+   ]
+  },
+  "Pet": {
+   "listeners": [],
+   "loops": []
+  },
+  "Report": {
+   "listeners": [],
+   "loops": []
+  },
+  "Settings": {
+   "listeners": [],
+   "loops": []
+  },
+  "Station": {
+   "listeners": [],
+   "loops": []
+  },
+  "SystemMaintenance": {
+   "listeners": [],
+   "loops": [
+    "_maintenance_task: 0.0s 30.0m 0.0h at None"
+   ]
+  },
+  "TempVoice": {
+   "listeners": [
+    "on_message: on_message",
+    "on_ready: on_ready",
+    "on_voice_state_update: on_voice_state_update"
+   ],
+   "loops": []
+  },
+  "Ticket": {
+   "listeners": [
+    "on_message: on_message",
+    "on_ready: on_ready"
+   ],
+   "loops": []
+  },
+  "Translate": {
+   "listeners": [],
+   "loops": []
+  },
+  "UserServerInfo": {
+   "listeners": [],
+   "loops": []
+  }
+ },
  "custom_ids": [
   "appeal_accept",
   "appeal_reject",
@@ -3367,6 +3674,7 @@
  "prefix_commands": [
   {
    "aliases": [],
+   "checks": 1,
    "name": "anti_spam_set",
    "options": [
     "enabled",
@@ -3377,11 +3685,13 @@
   },
   {
    "aliases": [],
+   "checks": 1,
    "name": "anti_spam_status",
    "options": []
   },
   {
    "aliases": [],
+   "checks": 1,
    "name": "ban",
    "options": [
     "user",
@@ -3390,6 +3700,7 @@
   },
   {
    "aliases": [],
+   "checks": 1,
    "name": "clear",
    "options": [
     "amount"
@@ -3397,6 +3708,7 @@
   },
   {
    "aliases": [],
+   "checks": 0,
    "name": "convert",
    "options": [
     "format"
@@ -3404,16 +3716,19 @@
   },
   {
    "aliases": [],
+   "checks": 1,
    "name": "dev-status",
    "options": []
   },
   {
    "aliases": [],
+   "checks": 0,
    "name": "help",
    "options": []
   },
   {
    "aliases": [],
+   "checks": 1,
    "name": "kick",
    "options": [
     "user",
@@ -3422,6 +3737,7 @@
   },
   {
    "aliases": [],
+   "checks": 1,
    "name": "mute",
    "options": [
     "user",
@@ -3431,6 +3747,7 @@
   },
   {
    "aliases": [],
+   "checks": 1,
    "name": "warn",
    "options": [
     "user",

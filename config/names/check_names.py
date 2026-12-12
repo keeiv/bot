@@ -4,7 +4,11 @@ Run by CI on every pull request. It loads every cog without connecting to
 Discord and compares what it finds with config/names/locked.json:
 
 - slash commands, context menus and prefix commands: names, options, option
-  types, choices, default permissions and where they may be used;
+  types, choices, default permissions, where they may be used, and how many
+  checks guard each one;
+- every cog by name, with the events it listens to and its background loops:
+  other code finds cogs by name, and a listener or a loop that goes missing
+  when a cog is taken apart fails without a sound;
 - the custom ids of buttons, selects and forms, which messages already sent
   still carry;
 - the routes of the dashboard API, which the website calls;
@@ -126,6 +130,7 @@ def describe(command: Any) -> dict[str, Any]:
             key=lambda child: child["name"],
         )
     else:
+        found["checks"] = len(command.checks)
         found["options"] = [
             {
                 "name": option.name,
@@ -173,6 +178,7 @@ def scan_source() -> dict[str, list[str]]:
 async def collect() -> dict[str, Any]:
     """Everything the lock holds, as the code stands now."""
     import discord
+    from discord.ext import tasks
     import genshin
 
     # The HoYoLAB cog refreshes its character names over the network on load.
@@ -203,12 +209,30 @@ async def collect() -> dict[str, Any]:
                     "name": command.qualified_name,
                     "aliases": sorted(command.aliases),
                     "options": list(command.clean_params),
+                    "checks": len(command.checks),
                 }
                 for command in bot.walk_commands()
                 if counted(home(command))
             ),
             key=lambda command: command["name"],
         )
+        found["cogs"] = {
+            name: {
+                "listeners": sorted(
+                    f"{event}: {handler.__name__}"
+                    for event, handler in cog.get_listeners()
+                ),
+                "loops": sorted(
+                    f"{attribute}: {loop.seconds}s {loop.minutes}m {loop.hours}h"
+                    f" at {loop.time}"
+                    for owner in type(cog).__mro__
+                    for attribute, loop in vars(owner).items()
+                    if isinstance(loop, tasks.Loop)
+                ),
+            }
+            for name, cog in sorted(bot.cogs.items())
+            if counted(type(cog).__module__)
+        }
         found["persistent_ids"] = sorted(
             str(getattr(item, "custom_id", None))
             for view in bot.persistent_views
@@ -282,7 +306,8 @@ def main() -> int:
         return 1
     print(
         f"Names hold: {len(now['app_commands'])} application commands, "
-        f"{len(now['prefix_commands'])} prefix commands, {len(now['routes'])} routes, "
+        f"{len(now['prefix_commands'])} prefix commands, {len(now['cogs'])} cogs, "
+        f"{len(now['routes'])} routes, "
         f"{len(now['data_paths'])} data paths, {len(now['tables'])} tables."
     )
     return 0

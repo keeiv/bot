@@ -159,7 +159,7 @@ A Python file under `src` may run to 600 lines. The files that were already long
 
 ### Locked names
 
-Servers, saved data and the website know the bot by names: command and option names, the `custom_id` of buttons and forms, the dashboard API's routes, document keys and table names, and the names of environment variables. They are recorded in `config/names/locked.json`, and CI loads every cog and compares: a locked name may not disappear or change, and a new one must be added. When an addition or a rename is truly meant, run `python config/names/check_names.py --update` and commit `locked.json` with it; the diff shows exactly which names changed. Descriptions and message text are not locked.
+Servers, saved data and the website know the bot by names: command and option names, every cog's name with the events it listens to and its background loops, the `custom_id` of buttons and forms, the dashboard API's routes, document keys and table names, and the names of environment variables. They are recorded in `config/names/locked.json`, and CI loads every cog and compares: a locked name may not disappear or change, and a new one must be added. When an addition or a rename is truly meant, run `python config/names/check_names.py --update` and commit `locked.json` with it; the diff shows exactly which names changed. Descriptions and message text are not locked.
 
 ### About tests
 

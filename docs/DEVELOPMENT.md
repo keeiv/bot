@@ -37,6 +37,7 @@ src/
   cogs/games/           小遊戲
   services/             業務規則、設定修改、保存與公開查詢介面；
                         也包含 NovaGrid 與兩種節點的程式
+  ui/                   Cog 共用的介面元件：View、Modal、Embed 的組裝
   locales/              英文與中文訊息目錄、指令說明翻譯、說明頁內容
   utils/                儲存、背景工作、翻譯、語言判斷與共用工具
   control_panel/        Windows 終端機控制台、Nova、桌面捷徑
@@ -94,6 +95,15 @@ async def setup(bot: commands.Bot) -> None:
 | --- | --- |
 | Cog | 指令參數、Discord 權限、互動確認（`defer`）、Embed 與訊息 |
 | Service | 資料的新增、修改、刪除、保存與快取 |
+| UI（`src/ui`） | View、Modal 與 Embed 的組裝；不保存資料，也不決定規則 |
+
+一個 Cog 太大時，照責任拆開，而不是照行數切：
+
+- `src/cogs` 底下每個非套件模組都會被當成擴充載入，必須有 `setup(bot)`。拆出來的部分**不能**放在 `src/cogs`。
+- 規則、偵測、狀態與保存搬到 `src/services/<功能>/`（一個功能一個套件）；事件處理的本體寫成接收明確依賴的函式或類別，Cog 的監聽器只負責把事件轉交過去。
+- View、Modal 與 Embed 的組裝搬到 `src/ui/<功能>.py`。
+- 指令、監聽器與背景迴圈的宣告留在 Cog 類別上。Cog 的名稱、監聽的事件、迴圈與每個指令的檢查數由[名稱鎖定](../CONTRIBUTING.md#名稱鎖定)看著，拆分時少了任何一項，CI 會擋下。
+- 測試裡 `monkeypatch` 的對象要跟著程式一起搬到新模組；不留只為了舊路徑而存在的轉出口。
 
 - 公開查詢回傳獨立副本，修改查詢結果不會影響 Service；不要直接改 `.config`、快取或呼叫 `_load()`／`_save()`。
 - 修改設定時，保留同一伺服器的其他功能、其他伺服器的資料，以及計數器與未知欄位。
