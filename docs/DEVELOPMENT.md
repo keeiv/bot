@@ -102,6 +102,15 @@ async def setup(bot: commands.Bot) -> None:
 - 規則、偵測、狀態與保存放在 `src/services/<功能>/`（一個功能一個套件），由套件的 `__init__` 公開對外的名稱。範例見 `src/cogs/features/anti_spam/` 與 `src/services/anti_spam/`。
 - Cog 的名稱、監聽的事件、迴圈與每個指令的檢查數由[名稱鎖定](../CONTRIBUTING.md#名稱鎖定)看著，拆分時少了任何一項，CI 會擋下。
 - 測試裡 `monkeypatch` 的對象要跟著程式一起搬到新模組；不留只為了舊路徑而存在的轉出口。
+- 搬進套件後檔案深了一層：用 `__file__` 往上數的路徑要重算；套件裡的模組不要取名 `commands`，它會蓋掉 `discord.ext.commands`。
+- 測試只切換工作目錄，用 `__file__` 組出的絕對路徑不會跟著走，要在 `tests/conftest.py` 導向暫存目錄。跑完整套測試後，`git clean -ndX` 不應該出現新的 `data/`、`.env` 或 `bot.lock`。
+
+每一則訊息都會經過的監聽器要便宜：
+
+- 先比對訊息文字，符合才向儲存工作者要設定（`AgeGuard.on_message`）。
+- 檢查與寫入放在同一個 `run_storage` 工作裡，不要一則訊息送好幾趟（`MessageLogService.keep_message`）。
+- 只讀不改的地方不複製整份設定（`AntiSpamManager._view`）；公開查詢仍然回傳獨立副本。
+- `tests/test_hot_paths.py` 看著這幾點。
 
 - 公開查詢回傳獨立副本，修改查詢結果不會影響 Service；不要直接改 `.config`、快取或呼叫 `_load()`／`_save()`。
 - 修改設定時，保留同一伺服器的其他功能、其他伺服器的資料，以及計數器與未知欄位。
