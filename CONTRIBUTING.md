@@ -11,7 +11,7 @@
 
 # 貢獻指南
 
-本專案接受錯誤修復、功能、測試與文件更新。一般貢獻使用 Fork 與 Pull Request；維護者可依已確認的變更範圍直接提交至 `main`。
+本專案接受錯誤修復、功能、測試與文件更新。所有變更都經 Pull Request 進入 `main`：外部貢獻使用 Fork，維護者使用分支。`main` 受保護，CI 全部通過才能合併，沒有人能直接推送。
 
 ## 變更範圍
 
@@ -19,9 +19,13 @@
 
 ## 使用 AI 工具
 
-這個專案不排斥 AI。用 AI 工具協助撰寫、重構或找問題的貢獻，和手寫的一視同仁，不需要標註，也不會因此被拒絕；而且我們為這個專案撰寫了 AI 插件：Claude Code 用 [BOT.dev](https://github.com/keeiv/bot-dev)，Codex 用 [BOT.dev for Codex](https://github.com/keeiv/bot-dev-codex)，見下方的 [AI 插件](#ai-插件)。
+**AI 輔助寫程式是允許的**，不會因此被拒絕；我們也為這個專案撰寫了 AI 插件：Claude Code 用 [BOT.dev](https://github.com/keeiv/bot-dev)，Codex 用 [BOT.dev for Codex](https://github.com/keeiv/bot-dev-codex)，見下方的 [AI 插件](#ai-插件)。條件如下，CI 會檢查前兩項，沒過就不能合併：
 
-條件只有一個：**Pull Request 必須沒有安全隱患才會合併。** 不論程式出自誰、用什麼工具寫，只要審查或 CI 發現安全問題，修好之前都不會通過。送出之前請確認：
+- **AI 不是共同作者。** 提交訊息結尾的共同作者行（`Co-authored-by:`）不能列 AI 工具，也不能留下「Generated with ⋯」這類工具署名。CI 會檢查 PR 裡每一個提交：每位共同作者都必須是真人的 GitHub 帳號，並以對方的 noreply 信箱（`ID+帳號@users.noreply.github.com`）列出。這一條對維護團隊同樣適用。被擋下時，請改寫那些提交訊息後重新推送。
+- **外部貢獻者要標註。** 在 PR 說明的「AI 輔助」勾選有或沒有使用 AI，兩格都沒勾或都勾，CI 不會通過。維護團隊不必填。修改說明後，關閉再重新開啟 PR（或再推一個提交）就會重新檢查。
+- **責任在你身上。** 你送出的內容由你負責：出了問題，責任歸屬在送出的人，不在工具。
+
+**Pull Request 必須沒有安全隱患才會合併。** 不論程式出自誰、用什麼工具寫，只要審查或 CI 發現安全問題，修好之前都不會通過。送出之前請確認：
 
 - 你讀過並理解送出的每一行，審查時能說明它為什麼這樣寫。看不懂的程式不要送。
 - 沒有寫死的 Token、密碼或金鑰，機密也不會出現在日誌、錯誤訊息或回覆裡。
@@ -137,12 +141,19 @@ python -m black src services tests
 提交前執行與 CI 一致的檢查：
 
 ```bash
-python -m pytest -v --cov=src --cov-report=xml
+python config/sizes/check_sizes.py
+python -m pytest -q
 python -m flake8 src services tests
 python -m black --check src services tests
 python -m isort --check-only src services tests
 python -m bandit -r src services -ll
 ```
+
+### 檔案長度
+
+`src` 與 `services` 底下的 Python 檔以 600 行為上限。這項檢查加入時已經超過的檔案列在 `config/sizes/oversized.json`，各自記著當時的行數：可以變短，不能變長；拆到 600 行以內就從清單移除。新檔案不能加入清單，超過就拆成各自只做一件事的模組。檔案變短後執行 `python config/sizes/check_sizes.py --update`，把清單一起提交。
+
+### 關於測試
 
 新增測試應驗證可觀察行為、錯誤處理或資料完整性；避免測試正式服務或複製實作細節。單純文字更新可核對內容、連結及差異，不必重新啟動機器人。
 
@@ -156,8 +167,9 @@ python -m bandit -r src services -ll
 - `style:` 格式調整
 - `refactor:` 重構
 - `test:` 測試更新
+- `chore:` 雜項
 
-PR 說明應包含問題、變更後的行為與驗證結果。有安全隱患的 PR 不會合併，見[使用 AI 工具](#使用-ai-工具)的檢查清單；它適用於所有貢獻，不只是用了工具的。涉及資料遷移時補充備份、相容性與回復方式；有相關 Issue 時附上連結。機器人與網站使用不同倉庫，跨專案變更分別提交。
+PR 說明照模板分成三段：**問題**（現在哪裡不對或缺了什麼）、**變更**（改了什麼、改完後的行為）、**驗證**（實際跑過的檢查與結果，沒跑的也寫出來）。外部貢獻者另外勾選「AI 輔助」；維護團隊不必填。有安全隱患的 PR 不會合併，見[使用 AI 工具](#使用-ai-工具)的檢查清單；它適用於所有貢獻，不只是用了工具的。涉及資料遷移時補充備份、相容性與回復方式；有相關 Issue 時附上連結。機器人與網站使用不同倉庫，跨專案變更分別提交。
 
 只提交與變更相關的檔案。`.env`、Token、密碼、加密金鑰、Cookie、使用者資料、資料庫檔案與本機備份不得提交；文件與範例只使用空值或示意值。
 
