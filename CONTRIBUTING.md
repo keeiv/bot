@@ -21,7 +21,7 @@
 
 **AI 輔助寫程式是允許的**，不會因此被拒絕；我們也為這個專案撰寫了 AI 插件：Claude Code 用 [BOT.dev](https://github.com/keeiv/bot-dev)，Codex 用 [BOT.dev for Codex](https://github.com/keeiv/bot-dev-codex)，見下方的 [AI 插件](#ai-插件)。條件如下，CI 會檢查前兩項，沒過就不能合併：
 
-- **AI 不是共同作者。** 提交訊息結尾的共同作者行（`Co-authored-by:`）不能列 AI 工具，也不能留下「Generated with ⋯」這類工具署名。CI 會檢查 PR 裡每一個提交：每位共同作者都必須是真人的 GitHub 帳號，並以對方的 noreply 信箱（`ID+帳號@users.noreply.github.com`）列出。這一條對維護團隊同樣適用。被擋下時，請改寫那些提交訊息後重新推送。
+- **AI 不是共同作者。** 提交訊息結尾的共同作者行（`Co-authored-by:`）不能列 AI 工具，也不能留下「Generated with ⋯」這類工具署名。CI 會檢查 PR 裡每一個提交：每位共同作者都必須是真人的 GitHub 帳號，並以對方的 noreply 信箱（`ID+帳號@users.noreply.github.com`）列出。提交的作者與提交者也一樣：不能是機器人帳號或 AI 工具的帳號，即使那個帳號在 GitHub 上是一般使用者。這一條對維護團隊同樣適用。被擋下時，請改寫那些提交訊息後重新推送。
 - **外部貢獻者要標註。** 在 PR 說明的「AI 輔助」勾選有或沒有使用 AI，兩格都沒勾或都勾，CI 不會通過。維護團隊不必填。修改說明後，關閉再重新開啟 PR（或再推一個提交）就會重新檢查。
 - **責任在你身上。** 你送出的內容由你負責：出了問題，責任歸屬在送出的人，不在工具。
 
