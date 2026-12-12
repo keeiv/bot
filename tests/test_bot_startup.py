@@ -6,7 +6,6 @@ be imported and loaded without raising unexpected exceptions.
 """
 
 from pathlib import Path
-import pkgutil
 from unittest.mock import AsyncMock
 
 import pytest
@@ -26,10 +25,14 @@ async def test_cogs_can_be_loaded_without_running(monkeypatch) -> None:
 
     monkeypatch.setattr(genshin.utility, "update_characters_any", AsyncMock())
     cogs_path = Path(__file__).resolve().parents[1] / "src" / "cogs"
+    # One extension for each module or package directly inside an area.
     expected = {
-        m.name
-        for m in pkgutil.walk_packages([str(cogs_path)], "src.cogs.")
-        if not m.ispkg
+        f"src.cogs.{area.name}.{part.stem}"
+        for area in cogs_path.iterdir()
+        if (area / "__init__.py").exists()
+        for part in area.iterdir()
+        if part.name != "__init__.py"
+        and (part.suffix == ".py" or (part / "__init__.py").exists())
     }
     async with Bot() as bot:
         await bot.load_cogs()

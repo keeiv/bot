@@ -101,7 +101,7 @@ python -m pip install -r requirements.txt -r requirements-dev.txt
 - 分段標記只用一種寫法：`# ── Title ───`，整行註釋補橫線到 68 個字元。`tests/test_comment_style.py` 會檢查這兩條。
 - 日誌描述事件、狀態與原因，避免針對特定操作人員撰寫提示。
 - Cog 負責 Discord 參數、權限、確認及呈現；業務修改透過公開 Service 方法執行，不可直接修改 Service 的設定字典或私有快取。查詢結果為獨立副本。保存失敗應拋出錯誤，成功後才發布記憶體狀態。
-- 新功能的載入與分層範例見 [開發指南](docs/DEVELOPMENT.md)。`src/cogs` 自動掃描非套件模組，純工具放入 `src/utils` 或 `src/services`，不維護手動載入清單。
+- 新功能的載入與分層範例見 [開發指南](docs/DEVELOPMENT.md)。`src/cogs` 各區域裡的每個模組或套件都會自動載入成一個擴充，純工具放入 `src/utils` 或 `src/services`，不維護手動載入清單。
 - 業務文件資料使用 `src/utils/document_store.py`，不得在 MySQL 模式直接讀寫舊 JSON，或在資料庫故障時回退至遷移前快照。
 - 資料庫與外部服務的同步呼叫不得長時間阻塞 Discord 事件迴圈；完整的同步資料讀取、修改及保存使用 `run_storage()`；外部網路操作使用非同步客戶端或適當的背景執行與逾時。
 - 互動指令在耗時處理前應及時回應或 defer，並處理互動過期與 API 超時。

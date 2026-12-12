@@ -2,7 +2,6 @@
   "src/cogs/core/bot_appearance.py": 678,
   "src/cogs/core/settings.py": 619,
   "src/cogs/features/ai_chat.py": 639,
-  "src/cogs/features/anti_spam.py": 2191,
   "src/cogs/features/genshin_cog.py": 1083,
   "src/cogs/features/management.py": 993,
   "src/cogs/features/temp_voice.py": 1021,
@@ -15,7 +14,6 @@
   "src/services/endfield_service.py": 806,
   "src/services/genshin_service.py": 1036,
   "src/services/pet_service.py": 621,
-  "src/services/tool_quota.py": 682,
-  "src/services/anti_spam.py": 1530,
-  "src/services/text_converter.py": 708
+  "src/services/text_converter.py": 708,
+  "src/services/tool_quota.py": 682
 }
