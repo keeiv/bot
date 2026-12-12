@@ -7,7 +7,6 @@ from dotenv import load_dotenv
 import psutil  # type: ignore[import-untyped]  # upstream package has no typing metadata
 
 from .bot import Bot
-from .utils.api_optimizer import init_api_optimizer
 from .utils.config_manager import ensure_data_dir
 from .utils.mysql_runtime import prepare_storage
 from .utils.runtime_logging import runtime_logging
@@ -60,7 +59,6 @@ def main() -> None:
         ensure_data_dir()
         prepare_storage()
         bot = Bot()
-        init_api_optimizer(bot)
         print("[資訊] 啟動機器人")
         with runtime_logging():
             bot.run(TOKEN, log_handler=None)

@@ -36,7 +36,6 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-music = ["wavelink>=3.4.1,<4"]
 dev = [
     "bandit>=1.9.4,<2",
     "black>=26.5.1,<27",

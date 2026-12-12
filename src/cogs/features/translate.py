@@ -2,8 +2,6 @@ import asyncio
 import logging
 from typing import Any
 
-# deep_translator has no typing metadata.
-from deep_translator import GoogleTranslator  # type: ignore[import-untyped]
 import discord
 from discord import app_commands
 from discord.ext import commands
@@ -13,6 +11,19 @@ from src.utils.i18n import t
 from src.utils.lang_context import interaction_lang
 
 logger = logging.getLogger(__name__)
+
+
+def GoogleTranslator(**options: Any) -> Any:  # noqa: N802
+    """Build the translator, loading its library on first use.
+
+    deep_translator pulls in requests and BeautifulSoup, which nothing else in
+    the bot needs, so they stay out of memory until someone translates.
+    """
+    # deep_translator has no typing metadata.
+    from deep_translator import GoogleTranslator as Translator  # type: ignore[import-untyped]
+
+    return Translator(**options)
+
 
 # Common languages: Google language code to the display name in each interface language
 LANGUAGES: dict[str, dict[Lang, str]] = {

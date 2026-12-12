@@ -1,10 +1,8 @@
-import asyncio
 import importlib
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
 
 import discord
-import pytest
 
 
 def test_cleanup_nonempty_logs():
@@ -16,36 +14,6 @@ def test_cleanup_nonempty_logs():
     with service.store.transaction(write=True) as db:
         db.execute("UPDATE message_log SET created_at='2000-01-01T00:00:00+08:00'")
     assert service.cleanup_old_logs() == 1
-
-
-async def test_network_default_session():
-    from src.utils.network_optimizer import ConnectionPool
-    from src.utils.network_optimizer import NetworkConfig
-
-    pool = ConnectionPool(NetworkConfig())
-    try:
-        session = await pool.get_session("https://example.com")
-        assert not session.closed
-    finally:
-        await pool.close_all()
-
-
-async def test_config_missing_file_completes(tmp_path):
-    from src.utils.config_optimizer import OptimizedConfigManager
-
-    manager = OptimizedConfigManager(str(tmp_path))
-    try:
-        assert await asyncio.wait_for(
-            manager.load_config("new.json", {"ok": True}), 1
-        ) == {"ok": True}
-        payload = {"items": [1]}
-        await manager.save_config("saved.json", payload)
-        payload["items"].append(2)
-    finally:
-        await manager.close()
-    import json
-
-    assert json.loads((tmp_path / "saved.json").read_text()) == {"items": [1]}
 
 
 def test_unused_type_module_imports():
@@ -77,35 +45,21 @@ async def test_giveaway_restart_keeps_both_views():
 
 
 async def test_repeated_initialization_no_task_leak():
-    from src.utils.config_optimizer import get_config_manager
     from src.utils.database_manager import get_database_manager
     from src.utils.runtime import close_optimizations
     from src.utils.runtime import initialize_optimizations
 
     try:
         await initialize_optimizations()
-        first = (get_config_manager(), get_database_manager())
-        task = first[1]._cleanup_task
+        first = get_database_manager()
+        task = first._cleanup_task
         await initialize_optimizations()
-        assert first == (get_config_manager(), get_database_manager())
+        assert first is get_database_manager()
         assert get_database_manager()._cleanup_task is task
     finally:
         await close_optimizations()
     assert task.done()
-    assert first[0]._writer_task.done()
     await close_optimizations()
-
-
-async def test_rate_limit_returns_http_error():
-    from src.utils.api_optimizer import APIOptimizer
-    from src.utils.api_optimizer import RateLimitError
-
-    optimizer = APIOptimizer(None)
-    optimizer.check_rate_limit = AsyncMock(return_value=False)
-    with pytest.raises(RateLimitError):
-        await optimizer.optimized_send_message(
-            SimpleNamespace(send=AsyncMock()), "hello"
-        )
 
 
 async def test_auto_role_verification_member_api():

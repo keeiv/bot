@@ -1,14 +1,11 @@
 import asyncio
 import gc
 import logging
-import time
 
 from discord.ext import commands
 from discord.ext import tasks
 import psutil  # type: ignore[import-untyped]  # upstream package has no typing metadata
 
-from src.utils.api_optimizer import get_api_optimizer
-from src.utils.api_optimizer import performance_monitor
 from src.utils.database_manager import get_database_manager
 
 log = logging.getLogger(__name__)
@@ -19,20 +16,17 @@ class SystemMaintenance(commands.Cog):
 
     def __init__(self, bot: commands.Bot) -> None:
         self.bot = bot
-        self.start_time = time.time()
         self.memory_threshold = 80.0
         # Share of the host's memory held by this process; only this is
-        # something the bot's own caches can do anything about.
+        # something the bot itself can do anything about.
         self.process_memory_threshold = 25.0
         self.cpu_threshold = 80.0
         self._memory_pressure = False
 
         self._maintenance_task.start()
-        self._performance_task.start()
 
     async def cog_unload(self) -> None:
         self._maintenance_task.cancel()
-        self._performance_task.cancel()
 
     @tasks.loop(minutes=30)
     async def _maintenance_task(self) -> None:
@@ -40,48 +34,13 @@ class SystemMaintenance(commands.Cog):
 
         try:
             await self.perform_system_cleanup()
-            await self.optimize_caches()
             await self.check_system_health()
         except Exception:
             log.exception("[系統維護] 定期任務錯誤")
 
-    @tasks.loop(minutes=5)
-    async def _performance_task(self) -> None:
-        await self.bot.wait_until_ready()
-
-        try:
-            await self.collect_performance_metrics()
-        except Exception:
-            log.exception("[效能監控] 收集指標錯誤")
-
     async def perform_system_cleanup(self) -> None:
-        timing_id = performance_monitor.start_timing("system_cleanup")
-
-        try:
-            gc.collect()
-
-            api_optimizer = get_api_optimizer()
-            if api_optimizer:
-                api_optimizer.clear_cache()
-
-            await self.cleanup_old_data()
-
-        finally:
-            performance_monitor.end_timing(timing_id)
-
-    async def optimize_caches(self) -> None:
-        timing_id = performance_monitor.start_timing("cache_optimization")
-
-        try:
-            api_optimizer = get_api_optimizer()
-            if api_optimizer:
-                stats = api_optimizer.get_cache_stats()
-
-                if stats["expired_entries"] > stats["valid_entries"]:
-                    api_optimizer.clear_cache()
-
-        finally:
-            performance_monitor.end_timing(timing_id)
+        gc.collect()
+        await self.cleanup_old_data()
 
     async def cleanup_old_data(self) -> None:
         """Clear only caches that have a TTL; real records are kept."""
@@ -118,35 +77,8 @@ class SystemMaintenance(commands.Cog):
             log.exception("[診斷] 健康檢查錯誤")
 
     async def perform_emergency_cleanup(self) -> None:
-        timing_id = performance_monitor.start_timing("emergency_cleanup")
-
-        try:
-            gc.collect()
-
-            api_optimizer = get_api_optimizer()
-            if api_optimizer:
-                api_optimizer.clear_cache("channel_")
-                api_optimizer.clear_cache("user_")
-                api_optimizer.clear_cache("guild_")
-
-            for task in asyncio.all_tasks():
-                if task.done() and not task.cancelled():
-                    try:
-                        task.exception()
-                    except (asyncio.CancelledError, asyncio.InvalidStateError):
-                        pass
-
-        finally:
-            performance_monitor.end_timing(timing_id)
-
-    async def collect_performance_metrics(self) -> None:
-        api_optimizer = get_api_optimizer()
-        if api_optimizer:
-            api_optimizer.get_cache_stats()
+        gc.collect()
 
 
 async def setup(bot: commands.Bot) -> None:
-    from src.utils.api_optimizer import init_api_optimizer
-
-    init_api_optimizer(bot)
     await bot.add_cog(SystemMaintenance(bot))
