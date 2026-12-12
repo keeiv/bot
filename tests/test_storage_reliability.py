@@ -269,16 +269,14 @@ async def test_message_listener_storage_runs_outside_loop():
         assert release.wait(2)
 
     cog = MessageLogger.__new__(MessageLogger)
-    cog.service = Mock(
-        get_record=Mock(return_value=None), add_record=Mock(side_effect=save)
-    )
+    cog.service = Mock(keep_message=Mock(side_effect=save))
     task = asyncio.create_task(cog.on_message(event))
     while not started.is_set():
         await asyncio.sleep(0)
     await asyncio.wait_for(asyncio.sleep(0.01), 0.2)
     release.set()
     await task
-    cog.service.add_record.assert_called_once()
+    cog.service.keep_message.assert_called_once()
 
 
 async def test_blacklist_lookup_deadline_does_not_wait_for_slow_storage(monkeypatch):

@@ -31,15 +31,21 @@ class MessageLogService:
         self.store = MessageLogStore()
         self._ch_cache: dict[Any, Any] = {}
         self._ch_cache_time: float = 0.0
+        self._ch_loaded = False
         self.message_cache = get_message_cache()
 
     # ── Channel setting ───────────────────────────────────────────────
 
     def load_log_channels(self, force=False) -> dict[Any, Any]:
         """Read a detached snapshot; failed reads do not clear valid cache."""
+        return copy.deepcopy(self._log_channels(force))
+
+    def _log_channels(self, force=False) -> dict[Any, Any]:
+        """The cached channels themselves, read again when stale; not to be changed."""
         now = time.monotonic()
-        if not force and self._ch_cache and (now - self._ch_cache_time) < _CHANNELS_TTL:
-            return copy.deepcopy(self._ch_cache)
+        loaded = self._ch_loaded or self._ch_cache
+        if not force and loaded and (now - self._ch_cache_time) < _CHANNELS_TTL:
+            return self._ch_cache
         try:
             data = read_document(_CHANNELS_FILE)
         except FileNotFoundError:
@@ -48,7 +54,8 @@ class MessageLogService:
             raise TypeError("Channel configuration must be an object")
         self._ch_cache = data
         self._ch_cache_time = now
-        return copy.deepcopy(data)
+        self._ch_loaded = True
+        return data
 
     def save_log_channels(self, data: dict[Any, Any]) -> None:
         """Publish a detached channel snapshot only after persistence succeeds."""
@@ -59,10 +66,11 @@ class MessageLogService:
     def invalidate_log_channels(self):
         """Reload shared channel configuration on the next lookup."""
         self._ch_cache_time = 0.0
+        self._ch_loaded = False
 
     def get_log_channel_id(self, guild_id: int) -> Optional[int]:
         """The ID of the server's log channel."""
-        return self.load_log_channels().get(str(guild_id))
+        return self._log_channels().get(str(guild_id))
 
     def set_log_channel_id(self, guild_id: int, channel_id: int) -> None:
         """Set the ID of the server's log channel."""
@@ -97,6 +105,27 @@ class MessageLogService:
                 stored = self.store.read(db, guild_id, message_id)
             # The cache only learns what was committed.
             self.message_cache.set(guild_id, message_id, stored)
+
+    def keep_message(
+        self,
+        guild_id: int,
+        message_id: int,
+        content: str,
+        author_id: int,
+        channel_id: int,
+        attachments: Optional[list[Any]] = None,
+    ) -> bool:
+        """Keep a new message if its server has a log channel, in one job.
+
+        Every message in every server comes through here, so the check and
+        the save share one trip to the storage worker.
+        """
+        if not self.get_log_channel_id(guild_id):
+            return False
+        self.add_record(
+            guild_id, message_id, content, author_id, channel_id, attachments
+        )
+        return True
 
     def record_edit(self, guild_id: int, message_id: int, new_content: str) -> bool:
         """Record a message edit; return whether the original record was found."""

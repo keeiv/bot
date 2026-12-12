@@ -19,8 +19,8 @@ from src.utils.i18n import Lang
 from src.utils.i18n import t
 from src.utils.lang_context import interaction_lang
 from src.utils.lang_context import message_lang
-from src.utils.runtime import close_optimizations
-from src.utils.runtime import initialize_optimizations
+from src.utils.runtime import close_shared_services
+from src.utils.runtime import start_shared_services
 
 load_dotenv()
 
@@ -140,7 +140,7 @@ class Bot(commands.Bot):
         await super().on_error(event_method, *args, **kwargs)
 
     async def setup_hook(self) -> None:
-        await initialize_optimizations()
+        await start_shared_services()
         await self.blacklist_manager.setup()
         await self.load_cogs()
         await self.tree.set_translator(CommandTranslator())
@@ -153,7 +153,7 @@ class Bot(commands.Bot):
             try:
                 await self.blacklist_manager.close()
             finally:
-                await close_optimizations()
+                await close_shared_services()
 
     async def load_cogs(self) -> None:
         loaded = 0

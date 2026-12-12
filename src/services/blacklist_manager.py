@@ -106,16 +106,19 @@ class BlacklistManager:
     # ── Local blacklist ───────────────────────────────────────────────
 
     def _load_local(self) -> dict[Any, Any]:
-        """Read the local blacklist (with a TTL cache)."""
+        """Read the local blacklist (with a TTL cache); the caller gets its own copy."""
+        return copy.deepcopy(self._local_view())
+
+    def _local_view(self) -> dict[Any, Any]:
+        """The cached blacklist itself, read again when stale; not to be changed."""
         now = time.monotonic()
         if (
-            self._local_cache is not None
-            and (now - self._local_cache_time) < self._LOCAL_CACHE_TTL
+            self._local_cache is None
+            or (now - self._local_cache_time) >= self._LOCAL_CACHE_TTL
         ):
-            return copy.deepcopy(self._local_cache)
-        self._local_cache = _load_json(LOCAL_BLACKLIST_FILE)
-        self._local_cache_time = now
-        return copy.deepcopy(self._local_cache)
+            self._local_cache = _load_json(LOCAL_BLACKLIST_FILE)
+            self._local_cache_time = now
+        return self._local_cache
 
     def _update_local_cache(self, data: dict[Any, Any]) -> None:
         """Update the cache after saving."""
@@ -123,12 +126,14 @@ class BlacklistManager:
         self._local_cache_time = time.monotonic()
 
     def local_check(self, user_id: int) -> Optional[Dict[Any, Any]]:
-        """Check the local blacklist (synchronous, no delay)."""
-        data = self._load_local()
-        users = data.get("users", {})
-        entry = users.get(str(user_id))
+        """Check the local blacklist (synchronous, no delay).
+
+        Every message asks this, so only the entry found is copied.
+        """
+        entry = self._local_view().get("users", {}).get(str(user_id))
         if not entry:
             return None
+        entry = copy.deepcopy(entry)
         # Check whether it has expired
         expires_at = entry.get("expires_at")
         if expires_at:

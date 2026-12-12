@@ -47,10 +47,13 @@ def is_similar(a: str, b: str) -> bool:
     """Same text, or long enough and sharing most three-letter pieces (linear time)."""
     if a == b:
         return bool(a)
-    if "[file:" in a + b or "[sticker:" in a + b:
-        return False  # a file's name and size say nothing about its content
-    shorter, longer = sorted((len(a), len(b)))
+    # Lengths first: most pairs differ too much to need a closer look.
+    shorter, longer = len(a), len(b)
+    if shorter > longer:
+        shorter, longer = longer, shorter
     if shorter < SIMILAR_MIN_LENGTH or shorter / longer < SIMILAR_RATIO:
         return False
+    if "[file:" in a + b or "[sticker:" in a + b:
+        return False  # a file's name and size say nothing about its content
     x, y = _trigrams(a), _trigrams(b)
     return 2 * len(x & y) / (len(x) + len(y)) >= SIMILAR_RATIO

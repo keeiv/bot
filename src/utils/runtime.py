@@ -8,14 +8,14 @@ from .database_manager import get_database_manager
 from .database_manager import init_database_manager
 
 
-async def initialize_optimizations() -> None:
+async def start_shared_services() -> None:
     init_database_manager()
     manager = get_database_manager()
     assert manager is not None
     await manager.start_cleanup_task(interval=300)
 
 
-async def close_optimizations() -> None:
+async def close_shared_services() -> None:
     """Every service gets a shutdown attempt; any failure is still reported to the caller."""
     services = (get_database_manager(), get_github_manager())
     results = await asyncio.gather(
