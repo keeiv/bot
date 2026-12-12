@@ -675,8 +675,8 @@ def _command_defaults(path: str, function: str) -> dict[str, object]:
         ("core/admin.py", "ban", "reason"),
         ("core/admin.py", "mute", "reason"),
         ("core/admin.py", "warn", "reason"),
-        ("features/management.py", "welcome_setup", "message"),
-        ("features/temp_voice.py", "setup", "name_template"),
+        ("features/management/welcome_commands.py", "welcome_setup", "message"),
+        ("features/temp_voice/admin_commands.py", "setup", "name_template"),
     ],
 )
 def test_command_defaults_are_resolved_per_language_not_hard_coded(
